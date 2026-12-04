@@ -7,21 +7,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: lúdico e claro para alunos do 7.º/9.º ano, mas com cálculos reais
-   IDEA: estudo de insolação de arquiteto, uma maqueta ao sol sobre o estirador
-   PICTURE: a casa em 3D com sombra verdadeira e o arco do Sol, a ocupar o ecrã
-   COLOUR+TYPE: céu azul, sol amarelo, telha terracota; Lexend em todo o lado
-   LAYOUT: cena grande + painel (leituras ou jogo); tiras de sol por fachada por baixo */
-:root{color-scheme:light dark;--bg:light-dark(#e6f1fa,#0d1824);--card:light-dark(#ffffff,#152536);--ink:light-dark(#132538,#e6edf4);--mut:light-dark(#4b6176,#9db0c2);--sun:#f5b301;--sunT:light-dark(#8a5d00,#ffcd45);--roof:#c4623a;--line:light-dark(#cddff0,#27405a);--ok:light-dark(#17703f,#62d394);--bad:light-dark(#b3261e,#ff8f86);--btn:light-dark(#132538,#f5b301);--btnT:light-dark(#fff,#132538)}
+/* VOICE: simples e alegre, para alunos do 7.º ano
+   IDEA: uma maqueta de casa posta ao sol, com o Sol a passar de Este para Oeste
+   PICTURE: a casa em 3D com o Sol, a sombra e a rosa dos ventos no chão
+   COLOUR+TYPE: céu azul, sol amarelo, telha terracota; Lexend
+   LAYOUT: cena grande + painel com os botões do dia ou com o jogo */
+:root{color-scheme:light dark;--bg:light-dark(#e6f1fa,#0d1824);--card:light-dark(#fff,#152536);--ink:light-dark(#132538,#e6edf4);--mut:light-dark(#4b6176,#9db0c2);--sun:#f5b301;--sunT:light-dark(#8a5d00,#ffcd45);--line:light-dark(#cddff0,#27405a);--ok:light-dark(#17703f,#62d394);--bad:light-dark(#b3261e,#ff8f86);--btn:light-dark(#132538,#f5b301);--btnT:light-dark(#fff,#132538)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
 .fig{position:relative;min-height:340px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
 h1,h2{line-height:1.05;text-wrap:balance;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -29,16 +28,16 @@ h1,h2{line-height:1.05;text-wrap:balance;margin:0}
 <body>
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-bottom:8px;max-width:1320px;margin:auto}
-.top h1{font-size:clamp(32px,5vw,48px);font-weight:700}
-.top p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.top h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+.top p{margin:6px 0 0;color:var(--mut);max-width:56ch}
 .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px}
-.tabs button{border:0;background:none;font-weight:500;padding:8px 20px}
+.tabs button{border:0;background:none;font-weight:500;padding:8px 22px}
 .tabs button.on{background:var(--btn);color:var(--btnT)}
 </style>
 <header class="band top">
   <div>
     <h1>A Casa e o Sol</h1>
-    <p>Onde bate o sol e para onde foge a sombra? Muda o dia e a hora, roda a casa e descobre como o movimento aparente do Sol ilumina cada fachada.</p>
+    <p>Muda a altura do dia e vê de que lado está o Sol, que parede da casa fica ao sol e para onde vai a sombra.</p>
   </div>
   <nav class="tabs" aria-label="Modo">
     <button id="tabEx" class="on" type="button">Explorar</button>
@@ -49,120 +48,74 @@ h1,h2{line-height:1.05;text-wrap:balance;margin:0}
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;max-width:1320px;margin:auto;padding-top:8px}
 .scene{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.scene .fig{height:clamp(340px,52vw,560px);touch-action:pan-y;cursor:grab}
+.scene .fig{height:clamp(340px,52vw,580px);touch-action:pan-y;cursor:grab}
 .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;background:rgba(10,25,40,.55);padding:3px 10px;border-radius:99px;pointer-events:none}
-.ctl{display:grid;gap:12px;padding:16px 18px 18px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em auto;align-items:center;gap:10px}
-.row label{font-weight:500}
-.row output{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-input[type=range]{width:100%;accent-color:var(--sun);height:32px}
-select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
-.presets{display:flex;flex-wrap:wrap;gap:6px}
-.presets button{font-size:14px;min-height:40px;padding:6px 12px}
-.line2{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.chk{display:flex;gap:8px;align-items:center}
-.chk input{width:20px;height:20px;accent-color:var(--sun)}
-#play{width:48px;padding:0;font-size:18px}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card h2{font-size:21px;font-weight:500;margin-bottom:12px}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.times button{font-weight:500;padding:10px 6px}
+.times button.on{background:var(--sun);border-color:var(--sun);color:#3a2600}
+#anim{width:100%;margin-top:8px}
+.now{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.now li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.now li span{color:var(--mut)}.now li b{font-weight:700;color:var(--sunT)}
+.rules{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.rules b{color:var(--sunT)}
+.qhead{display:flex;justify-content:space-between;font-size:15px;color:var(--mut)}
+.prog{height:8px;background:var(--line);border-radius:9px;margin:8px 0 16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sun)}
+.qt{font-size:23px;font-weight:500;line-height:1.3;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{font-size:18px;font-weight:500}
+.opts button.ok{background:color-mix(in srgb,var(--ok) 20%,var(--card));border-color:var(--ok)}
+.opts button.no{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad)}
+.main{background:var(--btn);color:var(--btnT);border:0;font-weight:500;margin-top:14px}
+#fb p{margin:14px 0 0;font-size:18px}
+.fb-ok{color:var(--ok);font-weight:700;font-size:22px!important}.fb-no{color:var(--bad);font-weight:700;font-size:22px!important}
+.end b{font-size:64px;color:var(--sunT);display:block;line-height:1;margin:6px 0}
+.ask #explore{display:none}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row input{grid-column:1/-1;grid-row:2}.row output{text-align:left}}
 </style>
 <main class="band stage">
   <section class="scene" aria-label="Maqueta da casa ao sol">
-    <div class="fig" id="fig"><canvas id="cena" aria-label="Casa em 3D com o Sol e a sombra"></canvas><div class="hint">Arrasta para rodar a vista</div></div>
-    <div class="ctl" id="ctl">
-      <div class="line2">
-        <label class="chk">Local
-          <select id="loc"></select></label>
-        <label class="chk"><input type="checkbox" id="path" checked> Mostrar o caminho do Sol</label>
-      </div>
-      <div class="row"><label for="doy">Dia</label><input type="range" id="doy" min="1" max="365" step="1"><output id="doyOut"></output><span></span></div>
-      <div class="presets" id="presets">
-        <button type="button" data-d="79">Equinócio de março</button>
-        <button type="button" data-d="172">Solstício de junho</button>
-        <button type="button" data-d="266">Equinócio de setembro</button>
-        <button type="button" data-d="355">Solstício de dezembro</button>
-      </div>
-      <div class="row"><label for="hr">Hora solar</label><input type="range" id="hr" min="0" max="24" step="0.05"><output id="hrOut"></output><button type="button" id="play" aria-label="Animar o dia">▶</button></div>
-    </div>
+    <div class="fig" id="fig"><canvas id="cena" aria-label="Casa com o Sol e a sombra"></canvas><div class="hint">Arrasta para rodar a casa</div></div>
   </section>
-
-<style>
-.side{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.big b{font-size:clamp(40px,5vw,52px);font-weight:700;line-height:1;color:var(--sunT)}
-.big span{color:var(--mut)}
-.facts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;margin:16px 0 0;font-size:15px}
-.facts dt{color:var(--mut)}.facts dd{margin:0;text-align:right;font-weight:500}
-.lit{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-.lit span{padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
-.lit span.on{background:var(--sun);border-color:var(--sun);color:#3a2600;font-weight:500}
-.note{font-size:13px;color:var(--mut);margin:12px 0 0}
-.qhead{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
-.prog{height:6px;background:var(--line);border-radius:9px;margin:8px 0 14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sun)}
-.where{font-size:14px;color:var(--mut);margin:0 0 6px}
-.qt{font-size:21px;font-weight:500;line-height:1.3;margin-bottom:14px}
-.opts{display:grid;gap:8px}
-.opts button{text-align:left;font-size:16px}
-.opts button.sel{border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
-.opts button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
-.opts button.no{background:color-mix(in srgb,var(--bad) 15%,var(--card));border-color:var(--bad)}
-.main{background:var(--btn);color:var(--btnT);border:0;font-weight:500;margin-top:12px}
-.ghost{margin-top:12px;margin-left:6px}
-#fb p{margin:14px 0 0}
-.fb-ok{color:var(--ok);font-weight:700}.fb-no{color:var(--bad);font-weight:700}
-.end b{font-size:56px;color:var(--sunT);display:block;line-height:1}
-</style>
   <aside class="side">
-    <div class="card" id="info">
-      <div class="big"><b id="rAlt">—</b><span>altura do Sol acima do horizonte</span></div>
-      <dl class="facts">
-        <dt>O Sol está a</dt><dd id="rAz">—</dd>
-        <dt>A sombra aponta para</dt><dd id="rSh">—</dd>
-        <dt>Sombra de uma estaca de 1 m</dt><dd id="rLen">—</dd>
-        <dt>Hora no relógio (Lisboa)</dt><dd id="rLeg">—</dd>
-        <dt>Nascer do Sol</dt><dd id="rRise">—</dd>
-        <dt>Pôr do Sol</dt><dd id="rSet">—</dd>
-        <dt>Duração do dia</dt><dd id="rDay">—</dd>
-      </dl>
-      <div class="lit" id="rLit"></div>
-      <p class="note">Hora solar: às 12h o Sol passa no ponto mais alto do dia. Em Lisboa o relógio vai cerca de 37 min à frente no inverno e 1 h 37 min no verão (mais ou menos uns minutos, conforme a época do ano).</p>
+    <div id="explore">
+      <div class="card">
+        <h2>Que altura do dia é?</h2>
+        <div class="times" id="times">
+          <button type="button" data-p="0">Manhã</button>
+          <button type="button" data-p="1">Meio-dia</button>
+          <button type="button" data-p="2">Tarde</button>
+        </div>
+        <button type="button" id="anim">Ver o Sol a passar</button>
+        <ul class="now">
+          <li><span>O Sol está a</span><b id="nSol">—</b></li>
+          <li><span>Parede ao sol</span><b id="nFac">—</b></li>
+          <li><span>A sombra vai para</span><b id="nSom">—</b></li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>As regras do Sol</h2>
+        <ol class="rules">
+          <li>De manhã, o Sol <b>nasce a Este</b>.</li>
+          <li>Ao meio-dia, o Sol está a <b>Sul</b>.</li>
+          <li>À tarde, o Sol <b>põe-se a Oeste</b>.</li>
+          <li>A sombra vai sempre para o <b>lado contrário</b> do Sol: ao meio-dia aponta para <b>Norte</b>.</li>
+        </ol>
+      </div>
     </div>
     <div class="card" id="quiz" hidden></div>
   </aside>
 </main>
 
 <style>
-.strips{max-width:1320px;margin:auto;padding-top:0}
-.strips h2{font-size:22px;font-weight:500;margin-bottom:12px}
-.srow{display:grid;grid-template-columns:10em minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:5px 0}
-.sl{font-size:15px}
-.tot{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
-.bar{position:relative;height:22px;border-radius:7px;background:light-dark(#d7e3ee,#22364b);overflow:hidden}
-.bar i{position:absolute;top:0;bottom:0;background:var(--sun)}
-.bar u{position:absolute;top:0;bottom:0;background:light-dark(#b9d6ef,#35557a)}
-.bar b{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:var(--ink)}
-.axis{position:relative;height:18px;font-size:13px;color:var(--mut)}
-.axis span{position:absolute;transform:translateX(-50%)}
-.ask .strips,.ask #info{display:none}
-@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr) auto}.srow .bar{grid-column:1/-1;grid-row:2}}
-</style>
-<section class="band strips" id="stripsBand">
-  <h2>Sol direto em cada fachada, ao longo do dia</h2>
-  <div class="card">
-    <div id="strips"></div>
-    <div class="srow"><span></span><div class="axis"><span style="left:0">0h</span><span style="left:25%">6h</span><span style="left:50%">12h</span><span style="left:75%">18h</span><span style="left:100%">24h</span></div><span></span></div>
-    <p class="note">Amarelo: a fachada recebe sol direto. Azul-claro: o Sol está acima do horizonte. O traço escuro marca a hora escolhida (hora solar). A casa tem as fachadas viradas exatamente aos quatro pontos cardeais.</p>
-  </div>
-</section>
-
-<style>
-footer{max-width:1320px;margin:auto;font-size:13px;color:var(--mut)}
+footer{max-width:1320px;margin:auto;font-size:13px;color:var(--mut);padding-top:0}
 footer p{margin:4px 0}
-footer a{color:inherit}
 </style>
 <footer class="band">
-  <p>Cálculos: declinação solar e equação do tempo pelas séries de Fourier de Spencer (1971); altura e azimute do Sol por trigonometria esférica, como nas <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">equações solares da NOAA</a>. O nascer e o pôr do Sol são geométricos (sem refração atmosférica), por isso podem diferir alguns minutos das efemérides do <a href="https://oal.ul.pt/">Observatório Astronómico de Lisboa</a>.</p>
+  <p>A casa tem as paredes viradas aos quatro pontos cardeais. O caminho do Sol mostrado é o dos dias de equinócio (março e setembro), em que o Sol nasce mesmo a Este e se põe mesmo a Oeste.</p>
   <p>Powered by Claude IA &amp; Ideias&amp;Soltas — concepção de produtos multimédia</p>
 </footer>
 
@@ -170,69 +123,32 @@ footer a{color:inherit}
 {
 const $=s=>document.querySelector(s);
 const D=Math.PI/180;
-const LOCS=[
-  {id:'lis',n:'Lisboa (38,7° N)',lat:38.72,lon:-9.14},
-  {id:'eq',n:'Linha do Equador (0°)',lat:0},
-  {id:'tc',n:'Trópico de Câncer (23,4° N)',lat:23.44},
-  {id:'cpa',n:'Círculo Polar Ártico (66,6° N)',lat:66.56},
-  {id:'map',n:'Maputo (26,0° S)',lat:-25.97}];
-const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const Y=new Date().getFullYear();
-const D16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
-const D8=['N','NE','E','SE','S','SO','O','NO'];
-const NOME={N:'Norte',NNE:'Nor-nordeste',NE:'Nordeste',ENE:'És-nordeste',E:'Este',ESE:'És-sudeste',SE:'Sudeste',SSE:'Su-sudeste',S:'Sul',SSO:'Su-sudoeste',SO:'Sudoeste',OSO:'Oés-sudoeste',O:'Oeste',ONO:'Oés-noroeste',NO:'Noroeste',NNO:'Nor-noroeste'};
-const FAC=[{k:'N',nome:'Norte',n:[0,1,0]},{k:'E',nome:'Este',n:[1,0,0]},{k:'S',nome:'Sul',n:[0,-1,0]},{k:'O',nome:'Oeste',n:[-1,0,0]}];
-const n360=a=>((a%360)+360)%360;
-const dir16=a=>D16[Math.round(n360(a)/22.5)%16];
-const dir8=a=>D8[Math.round(n360(a)/45)%8];
-const angD=(a,b)=>Math.abs(n360(a-b+180)-180);
+const NOME={N:'Norte',S:'Sul',E:'Este',O:'Oeste'};
+const OPOSTO={N:'S',S:'N',E:'O',O:'E'};
+const POS=[{k:'E',nome:'Manhã',u:0.1},{k:'S',nome:'Meio-dia',u:0.5},{k:'O',nome:'Tarde',u:0.9}];
+const FAC=[{k:'N',n:[0,1,0]},{k:'E',n:[1,0,0]},{k:'S',n:[0,-1,0]},{k:'O',n:[-1,0,0]}];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const nrm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const num=(x,d=0)=>x.toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
-const rnd=(a,b)=>a+Math.random()*(b-a);
-const ri=(a,b)=>Math.floor(rnd(a,b+1));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ri=n=>Math.floor(Math.random()*n);
 
-/* ---------- astronomia ---------- */
-function solarDay(n){
-  const g=2*Math.PI*(n-1)/365;
-  const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
-  const eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
-  return {decl,eot};
+/* Caminho simples do Sol: nasce a Este (u=0), Sul ao meio-dia (u=0,5), põe-se a Oeste (u=1).
+   Nas três posições do jogo o Sol está exatamente a Este, a Sul ou a Oeste. */
+function sunAt(u){
+  let az,el;
+  if(u===0.1){az=90;el=16}else if(u===0.5){az=180;el=50}else if(u===0.9){az=270;el=16}
+  else{az=90+180*u;el=50*Math.sin(Math.PI*u)}
+  const a=az*D,e=el*D;
+  return {el,az,s:[Math.cos(e)*Math.sin(a),Math.cos(e)*Math.cos(a),Math.sin(e)]};
 }
-function sun(lat,n,t){
-  const {decl}=solarDay(n),p=lat*D,H=15*(t-12)*D;
-  const sh=Math.sin(p)*Math.sin(decl)+Math.cos(p)*Math.cos(decl)*Math.cos(H);
-  const el=Math.asin(clamp(sh,-1,1));
-  const az=n360(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(p)-Math.tan(decl)*Math.cos(p))/D+180);
-  const a=az*D;
-  return {el:el/D,az,s:[Math.cos(el)*Math.sin(a),Math.cos(el)*Math.cos(a),Math.sin(el)]};
-}
-function dayInfo(lat,n){
-  const {decl}=solarDay(n),c=-Math.tan(lat*D)*Math.tan(decl);
-  if(c>=1)return {polar:'noite'};
-  if(c<=-1)return {polar:'dia'};
-  const h0=Math.acos(c)/D/15;
-  return {rise:12-h0,set:12+h0,len:2*h0};
-}
-const doyOf=d=>Math.round((new Date(Y,d.getMonth(),d.getDate())-new Date(Y,0,0))/864e5);
-function lastSun(m){const d=new Date(Y,m+1,0);d.setDate(d.getDate()-d.getDay());return doyOf(d)}
-const DST=[lastSun(2),lastSun(9)];
-function legal(n,t){const {eot}=solarDay(n);return t-eot/60+9.14/15+(n>=DST[0]&&n<DST[1]?1:0)}
-function fmtH(x){x=n360(x*15)/15;let m=Math.round(x*60);const h=Math.floor(m/60)%24;m%=60;return h+'h'+String(m).padStart(2,'0')}
-function fmtDur(x){let m=Math.round(x*60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'}
-function fmtDate(n){const d=new Date(Y,0,n);return d.getDate()+' de '+MES[d.getMonth()]}
-const lit=(f,S,th=0)=>S.el>0&&dot(f.n,S.s)>th;
-const litSet=S=>FAC.filter(f=>lit(f,S)).map(f=>f.k);
+const lit=(f,S)=>S.el>0&&dot(f.n,S.s)>0.05;
 
-/* ---------- estado ---------- */
-const st={loc:0,doy:doyOf(new Date()),t:10.5,cam:150,path:true};
-let view={sun:true,light:true,shadow:true};
-const cur=()=>sun(LOCS[st.loc].lat,st.doy,st.t);
+const st={u:0.1,cam:150};
+let view={sun:1,light:1,shadow:1};
 
-/* ---------- geometria da casa ---------- */
+/* casa */
 const FACES=[
   {k:'S',n:[0,-1,0],p:[[-4,-3,0],[4,-3,0],[4,-3,3],[-4,-3,3]],wall:1},
   {k:'N',n:[0,1,0],p:[[4,3,0],[-4,3,0],[-4,3,3],[4,3,3]],wall:1},
@@ -248,7 +164,7 @@ const WIN=[wr('S',-0.6,0.6,0,2.1,1),wr('S',-3.1,-1.7,1.1,2.3),wr('S',1.7,3.1,1.1
   wr('N',-2.9,-1.6,1.3,2.3),wr('N',1.6,2.9,1.3,2.3),wr('E',-0.7,0.7,1.1,2.3),wr('O',-0.7,0.7,1.1,2.3)];
 const VERTS=FACES.flatMap(f=>f.p);
 
-/* ---------- desenho ---------- */
+/* desenho */
 const cv=$('#cena'),ctx=cv.getContext('2d'),fig=$('#fig');
 let W=0,H=0,K=1,CX=0,CY=0,cam,R,U;
 function basis(){
@@ -259,7 +175,7 @@ function basis(){
 const P=p=>[CX+dot(p,R)*K,CY-dot(p,U)*K];
 function poly(pts){ctx.beginPath();pts.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath()}
 const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
-const rgb=(c,a=1)=>`rgba(${c.map(v=>Math.round(clamp(v,0,255))).join(',')},${a})`;
+const rgb=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(',')})`;
 function hull(pts){
   pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
@@ -274,53 +190,36 @@ function resize(){
 }
 function draw(){
   if(!W)return;
-  basis();
-  K=Math.min(W/31,H/27);CX=W/2;CY=H*0.63;
-  const S=cur(),day=clamp((S.el+6)/14,0,1);
-  // céu
+  basis();K=Math.min(W/31,H/26);CX=W/2;CY=H*0.62;
+  const S=sunAt(st.u),low=S.el<20;
   const g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,rgb(mix([12,24,48],[70,150,214],day)));
-  g.addColorStop(1,rgb(mix([30,44,74],S.el<8&&S.el>-6?[250,196,140]:[200,228,246],day)));
+  g.addColorStop(0,'#4a9ad6');g.addColorStop(1,low?'#f6cf9a':'#cfe7f6');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  // chão
   const ring=[];for(let i=0;i<72;i++){const a=i/72*2*Math.PI;ring.push([12.5*Math.sin(a),12.5*Math.cos(a),0])}
-  const gl=view.light?0.35+0.65*day:0.85;
-  poly(ring);ctx.fillStyle=rgb([150*gl,186*gl,112*gl]);ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;ctx.stroke();
-  // rosa dos ventos
-  ctx.save();ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(255,255,255,.45)';
-  [[0,1],[1,0]].forEach(([x,y])=>{ctx.beginPath();let a=P([-x*12.5,-y*12.5,0]),b=P([x*12.5,y*12.5,0]);ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()});
+  poly(ring);ctx.fillStyle='#93bb6c';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;ctx.stroke();
+  ctx.save();ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(255,255,255,.5)';
+  [[0,1],[1,0]].forEach(([x,y])=>{ctx.beginPath();ctx.moveTo(...P([-x*12.5,-y*12.5,0]));ctx.lineTo(...P([x*12.5,y*12.5,0]));ctx.stroke()});
   ctx.restore();
-  ctx.font=`700 ${Math.max(14,K*0.95)}px Lexend,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font=`700 ${Math.max(15,K*1)}px Lexend,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   [['N',0,1],['E',1,0],['S',0,-1],['O',-1,0]].forEach(([l,x,y])=>{
     const q=P([x*13.9,y*13.9,0]);
-    ctx.fillStyle=l==='N'?'#e3342f':'rgba(20,35,50,.85)';ctx.beginPath();ctx.arc(q[0],q[1],K*0.75,0,7);ctx.fill();
+    ctx.fillStyle=l==='N'?'#e3342f':'rgba(20,35,50,.85)';ctx.beginPath();ctx.arc(q[0],q[1],K*0.8,0,7);ctx.fill();
     ctx.fillStyle='#fff';ctx.fillText(l,q[0],q[1]+1);
   });
-  // sombra
-  if(view.shadow&&S.el>0.3){
+  if(view.shadow){
     const s=S.s,pts=VERTS.map(p=>[p[0]-s[0]*p[2]/s[2],p[1]-s[1]*p[2]/s[2]]);
     const h=hull(pts.concat([[-4,-3],[4,-3],[4,3],[-4,3]]));
-    ctx.save();poly(ring);ctx.clip();
-    poly(h.map(p=>[p[0],p[1],0]));ctx.fillStyle=`rgba(15,28,40,${0.22+0.25*day})`;ctx.fill();
-    ctx.restore();
+    ctx.save();poly(ring);ctx.clip();poly(h.map(p=>[p[0],p[1],0]));ctx.fillStyle='rgba(15,28,40,.42)';ctx.fill();ctx.restore();
   }
-  const sunVis=view.sun&&S.el>-1;
-  if(st.path&&view.sun)drawPath(false);
-  if(sunVis&&dot(S.s,cam)<0)drawSun(S);
-  // casa
-  const amb=0.38+0.27*day;
+  if(view.sun){drawPath(false);if(dot(S.s,cam)<0)drawSun(S)}
   for(const f of FACES){
     const v=dot(f.n,cam);if(v<=0)continue;
     const base=f.wall?[242,234,220]:[196,98,58];
     let c;
-    if(view.light){const d=lit(f,S)?dot(f.n,S.s):0;c=mix(base.map(x=>x*(amb+0.62*d)),[255,214,120],0.12*d)}
-    else c=base.map(x=>x*(0.62+0.32*v));
+    if(view.light){const d=lit(f,S)?dot(f.n,S.s):0;c=mix(base.map(x=>x*(0.6+0.5*d)),[255,214,120],0.15*d)}
+    else c=base.map(x=>x*(0.66+0.3*v));
     poly(f.p);ctx.fillStyle=rgb(c);ctx.fill();ctx.strokeStyle='rgba(40,30,20,.35)';ctx.lineWidth=1;ctx.stroke();
-    if(!f.wall){ // linhas de telha
-      ctx.strokeStyle='rgba(60,20,10,.25)';
-      for(let i=1;i<8;i++){const x=-4.3+i*8.6/8;ctx.beginPath();ctx.moveTo(...P([x,f.p[0][1],2.76]));ctx.lineTo(...P([x,0,4.8]));ctx.stroke()}
-    }
+    if(!f.wall){ctx.strokeStyle='rgba(60,20,10,.25)';for(let i=1;i<8;i++){const x=-4.3+i*8.6/8;ctx.beginPath();ctx.moveTo(...P([x,f.p[0][1],2.76]));ctx.lineTo(...P([x,0,4.8]));ctx.stroke()}}
   }
   for(const w of WIN){
     const f=FAC.find(x=>x.k===w.k);if(dot(f.n,cam)<=0)continue;
@@ -328,247 +227,131 @@ function draw(){
     poly(w.p);ctx.fillStyle=w.door?(on?'#9a6034':'#6b4226'):(on?'#ffe9a8':'#3f566c');ctx.fill();
     ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
   }
-  // etiquetas das fachadas
-  ctx.font=`700 ${Math.max(12,K*0.7)}px Lexend,sans-serif`;
+  ctx.font=`700 ${Math.max(13,K*0.75)}px Lexend,sans-serif`;
   for(const f of FACES.filter(f=>f.wall)){
     if(dot(f.n,cam)<=0.15)continue;
     const c=[0,1,2].map(i=>f.p.reduce((s,p)=>s+p[i],0)/f.p.length);c[2]=0.55;
     const q=P(c.map((v,i)=>v+f.n[i]*0.05));
-    ctx.fillStyle='rgba(19,37,56,.8)';ctx.beginPath();ctx.arc(q[0],q[1],K*0.55,0,7);ctx.fill();
+    ctx.fillStyle='rgba(19,37,56,.8)';ctx.beginPath();ctx.arc(q[0],q[1],K*0.6,0,7);ctx.fill();
     ctx.fillStyle='#fff';ctx.fillText(f.k,q[0],q[1]+1);
   }
-  if(st.path&&view.sun)drawPath(true);
-  if(sunVis&&dot(S.s,cam)>=0)drawSun(S);
-  if(S.el<=0){
-    ctx.font=`500 ${Math.max(14,K*0.8)}px Lexend,sans-serif`;ctx.fillStyle='rgba(255,255,255,.9)';
-    ctx.fillText('Noite: o Sol está abaixo do horizonte',W/2,H*0.12);
-  }
-  if(!view.sun&&S.el>0){
-    ctx.font=`500 ${Math.max(14,K*0.75)}px Lexend,sans-serif`;ctx.fillStyle='rgba(255,255,255,.95)';
-    ctx.fillText('O Sol está escondido',W/2,H*0.1);
-  }
+  if(view.sun){drawPath(true);if(dot(S.s,cam)>=0)drawSun(S)}
+  else{ctx.font=`500 ${Math.max(15,K*0.8)}px Lexend,sans-serif`;ctx.fillStyle='#fff';ctx.fillText('O Sol está escondido!',W/2,H*0.1)}
 }
 function drawPath(front){
-  const L=LOCS[st.loc];ctx.save();ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,236,160,.85)';
+  ctx.save();ctx.setLineDash([6,6]);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,240,170,.9)';
   let open=false;
-  for(let t=0;t<=24.001;t+=0.1){
-    const S=sun(L.lat,st.doy,t),ok=S.el>-0.5&&(dot(S.s,cam)>=0)===front;
+  for(let u=0;u<=1.0001;u+=0.01){
+    const S=sunAt(u+1e-6),ok=(dot(S.s,cam)>=0)===front;
     if(!ok){if(open){ctx.stroke();open=false}continue}
     const q=P(S.s.map(v=>v*15));
     if(!open){ctx.beginPath();ctx.moveTo(...q);open=true}else ctx.lineTo(...q);
   }
-  if(open)ctx.stroke();
-  ctx.setLineDash([]);ctx.font=`500 ${Math.max(12,K*0.6)}px Lexend,sans-serif`;
-  for(let h=1;h<24;h++){
-    const S=sun(L.lat,st.doy,h);if(S.el<=0||(dot(S.s,cam)>=0)!==front)continue;
-    const q=P(S.s.map(v=>v*15));ctx.fillStyle='rgba(255,240,190,.95)';ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);ctx.fill();
-    if(h%3===0){ctx.fillStyle='#fff';ctx.fillText(h+'h',q[0],q[1]-K*0.7)}
-  }
-  ctx.restore();
+  if(open)ctx.stroke();ctx.restore();
+  ctx.font=`500 ${Math.max(13,K*0.65)}px Lexend,sans-serif`;
+  [[0.02,'nasce'],[0.5,'meio-dia'],[0.98,'põe-se']].forEach(([u,t])=>{
+    const S=sunAt(u);if((dot(S.s,cam)>=0)!==front)return;
+    const q=P(S.s.map(v=>v*15));ctx.fillStyle='#fff';ctx.fillText(t,q[0],q[1]-K*1.3);
+  });
 }
 function drawSun(S){
-  const q=P(S.s.map(v=>v*15)),r=K*0.9;
+  const q=P(S.s.map(v=>v*15)),r=K*1.05;
   const g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r*3);
   g.addColorStop(0,'rgba(255,240,170,.95)');g.addColorStop(0.35,'rgba(255,200,40,.6)');g.addColorStop(1,'rgba(255,200,40,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],r*3,0,7);ctx.fill();
   ctx.fillStyle='#ffd21f';ctx.beginPath();ctx.arc(q[0],q[1],r,0,7);ctx.fill();
 }
 
-/* ---------- leituras e tiras ---------- */
+/* explorar */
 function readouts(){
-  const L=LOCS[st.loc],S=cur(),di=dayInfo(L.lat,st.doy);
-  $('#doyOut').textContent=fmtDate(st.doy);
-  $('#hrOut').textContent=fmtH(st.t);
-  const up=S.el>0;
-  $('#rAlt').textContent=num(S.el)+'°';
-  $('#rAz').textContent=up?`${NOME[dir16(S.az)]} (azimute ${num(S.az)}°)`:'abaixo do horizonte';
-  $('#rSh').textContent=up?NOME[dir16(S.az+180)]:'sem sombra do Sol';
-  $('#rLen').textContent=up?(S.el>89.5?'quase nenhuma':num(1/Math.tan(S.el*D),2)+' m'):'—';
-  $('#rLeg').textContent=L.id==='lis'?fmtH(legal(st.doy,st.t)):'só para Lisboa';
-  const rs=(t)=>{const a=sun(L.lat,st.doy,t).az;return fmtH(t)+(L.id==='lis'?` (relógio ${fmtH(legal(st.doy,t))})`:'')+` · ${NOME[dir16(a)]}`};
-  if(di.polar){$('#rRise').textContent=$('#rSet').textContent='—';$('#rDay').textContent=di.polar==='dia'?'24 h (dia polar)':'0 h (noite polar)'}
-  else{$('#rRise').textContent=rs(di.rise);$('#rSet').textContent=rs(di.set);$('#rDay').textContent=fmtDur(di.len)}
-  const ls=litSet(S);
-  $('#rLit').innerHTML='<span style="border:0;padding-left:0">Ao sol agora:</span>'+FAC.map(f=>`<span class="${ls.includes(f.k)?'on':''}">${f.nome}</span>`).join('');
+  const p=POS.find(p=>p.u===st.u);
+  document.querySelectorAll('#times button').forEach(b=>b.classList.toggle('on',p&&+b.dataset.p===POS.indexOf(p)));
+  if(p){$('#nSol').textContent=NOME[p.k];$('#nFac').textContent='Parede '+NOME[p.k];$('#nSom').textContent=NOME[OPOSTO[p.k]]}
+  else{$('#nSol').textContent=$('#nFac').textContent=$('#nSom').textContent='…'}
 }
-function strips(){
-  const L=LOCS[st.loc];
-  const segs=(fn)=>{const out=[];let on=false,a=0;for(let i=0;i<=1440;i++){const t=i/60,v=fn(sun(L.lat,st.doy,t));if(v&&!on){on=true;a=t}if((!v||i===1440)&&on){on=false;out.push([a,t])}}return out};
-  const sky=segs(S=>S.el>0);
-  const bar=(sg,tot)=>`<div class="bar">${sky.map(([a,b])=>`<u style="left:${a/24*100}%;width:${(b-a)/24*100}%"></u>`).join('')}${sg.map(([a,b])=>`<i style="left:${a/24*100}%;width:${(b-a)/24*100}%"></i>`).join('')}<b style="left:${st.t/24*100}%"></b></div><span class="tot">${fmtDur(tot)}</span>`;
-  $('#strips').innerHTML=FAC.map(f=>{const sg=segs(S=>lit(f,S));const tot=sg.reduce((s,[a,b])=>s+b-a,0);return `<div class="srow"><span class="sl">Fachada ${f.nome}</span>${bar(sg,tot)}</div>`}).join('');
-}
-function update(full){readouts();if(full!==false)strips();draw()}
-
-/* ---------- controlos ---------- */
-$('#loc').innerHTML=LOCS.map((l,i)=>`<option value="${i}">${l.n}</option>`).join('');
-function sync(){$('#loc').value=st.loc;$('#doy').value=st.doy;$('#hr').value=st.t;$('#path').checked=st.path}
-$('#loc').addEventListener('change',e=>{st.loc=+e.target.value;update()});
-$('#doy').addEventListener('input',e=>{st.doy=+e.target.value;update()});
-$('#hr').addEventListener('input',e=>{st.t=+e.target.value;update()});
-$('#path').addEventListener('change',e=>{st.path=e.target.checked;draw()});
-$('#presets').addEventListener('click',e=>{const d=e.target.dataset.d;if(d&&!e.target.disabled){st.doy=+d;sync();update()}});
-let playing=null;
-function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=null;$('#play').textContent='▶'}}
-$('#play').addEventListener('click',()=>{
-  if(playing)return stopPlay();
-  $('#play').textContent='❚❚';
-  const step=()=>{st.t=(st.t+0.04)%24;$('#hr').value=st.t;update();playing=requestAnimationFrame(step)};
-  playing=requestAnimationFrame(step);
+function setU(u){st.u=u;readouts();draw()}
+$('#times').addEventListener('click',e=>{const p=e.target.dataset.p;if(p!==undefined){stopAnim();setU(POS[+p].u)}});
+let anim=null;
+function stopAnim(){if(anim){cancelAnimationFrame(anim);anim=null;$('#anim').textContent='Ver o Sol a passar'}}
+$('#anim').addEventListener('click',()=>{
+  if(anim)return stopAnim();
+  $('#anim').textContent='Parar';let u=0;
+  const step=()=>{u+=0.004;if(u>=1){stopAnim();return setU(0.9)}
+    const near=POS.find(p=>Math.abs(p.u-u)<0.003);setU(near?near.u:u);anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
 });
 let drag=null;
-cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);fig.style.cursor='grabbing'});
-cv.addEventListener('pointermove',e=>{if(drag===null)return;st.cam=n360(st.cam-(e.clientX-drag)*0.5);drag=e.clientX;draw()});
-const endDrag=()=>{drag=null;fig.style.cursor=''};
-cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
-function lock(allow){
-  const a=new Set(allow||[]);
-  $('#loc').disabled=!a.has('loc');$('#doy').disabled=!a.has('doy');$('#hr').disabled=!a.has('t');$('#play').disabled=!a.has('t');
-  document.querySelectorAll('#presets button').forEach(b=>b.disabled=!a.has('doy'));
-}
-const ALL=['loc','doy','t'];
+cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag===null)return;st.cam=((st.cam-(e.clientX-drag)*0.5)%360+360)%360;drag=e.clientX;draw()});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
 
-/* ---------- jogo ---------- */
-const DIRQ=(ok)=>{const opp=D8[(D8.indexOf(ok)+4)%8];const rest=shuffle(D8.filter(d=>d!==ok&&d!==opp)).slice(0,2);return shuffle([ok,opp,...rest]).map(d=>({l:NOME[d],ok:d===ok}))};
-const desc=S=>`O Sol está a ${NOME[dir16(S.az)].toLowerCase()} (azimute ${num(S.az)}°) e a ${num(S.el)}° de altura.`;
-function pick(test,tr){for(let i=0;i<400;i++){const c=tr();if(test(c))return c}return tr()}
-function gFac(){
-  const c=pick(c=>c.S.el>8&&FAC.every(f=>Math.abs(dot(f.n,c.S.s))>0.12),()=>{const doy=ri(1,365),t=ri(26,70)/4;return {doy,t,S:sun(LOCS[0].lat,doy,t)}});
-  const ls=litSet(c.S);
-  return {sc:{loc:0,doy:c.doy,t:c.t},view:{sun:1,light:0,shadow:0},multi:1,
-    txt:'Que fachadas da casa estão a receber sol direto neste momento? Podes escolher mais do que uma.',
-    opts:FAC.map(f=>({l:'Fachada '+f.nome,ok:ls.includes(f.k)})),
-    e:`${desc(c.S)} Só recebem sol as fachadas viradas para o lado onde está o Sol: ${ls.map(k=>FAC.find(f=>f.k===k).nome).join(' e ')}.`};
-}
-function gShadow(){
-  const c=pick(c=>c.S.el>6&&angD(c.S.az+180,D8.indexOf(dir8(c.S.az+180))*45)<15,()=>{const doy=ri(1,365),t=ri(28,68)/4;return {doy,t,S:sun(LOCS[0].lat,doy,t)}});
-  const ok=dir8(c.S.az+180);
-  return {sc:{loc:0,doy:c.doy,t:c.t},view:{sun:1,light:1,shadow:0},txt:'Olha para a posição do Sol. Para onde aponta a sombra da casa?',opts:DIRQ(ok),
-    e:`${desc(c.S)} A sombra forma-se sempre do lado oposto ao Sol, por isso aponta para ${NOME[ok].toLowerCase()}.`};
-}
-function gSunHidden(){
-  const c=pick(c=>c.S.el>6&&angD(c.S.az,D8.indexOf(dir8(c.S.az))*45)<15,()=>{const doy=ri(1,365),t=ri(28,68)/4;return {doy,t,S:sun(LOCS[0].lat,doy,t)}});
-  const ok=dir8(c.S.az);
-  return {sc:{loc:0,doy:c.doy,t:c.t},view:{sun:0,light:0,shadow:1},txt:'O Sol está escondido, mas a sombra não engana. De que lado está o Sol?',opts:DIRQ(ok),
-    e:`A sombra aponta para ${NOME[dir8(c.S.az+180)].toLowerCase()}, logo o Sol está do lado oposto: ${NOME[ok].toLowerCase()}. ${desc(c.S)}`};
-}
-function gTime(){
-  const k=ri(0,2),L=['Manhã','Perto do meio-dia solar','Tarde'];
-  const c=pick(c=>c.S.el>6,()=>{const doy=ri(1,365),t=k===0?rnd(7.5,10):k===1?12:rnd(14,16.5);return {doy,t:Math.round(t*4)/4,S:sun(LOCS[0].lat,doy,Math.round(t*4)/4)}});
-  const why=['De manhã o Sol está do lado do nascente (este), por isso a sombra estende-se para o lado do poente (oeste).','Ao meio-dia solar o Sol está no ponto mais alto, a sul: a sombra aponta para norte e é a mais curta do dia.','À tarde o Sol está do lado do poente (oeste), por isso a sombra estende-se para o lado do nascente (este).'][k];
-  return {sc:{loc:0,doy:c.doy,t:c.t},view:{sun:0,light:0,shadow:1},hideTime:1,txt:'Sem ver o Sol nem o relógio: em que altura do dia estamos?',opts:L.map((l,i)=>({l,ok:i===k})),
-    e:`${why} Eram ${fmtH(c.t)} (hora solar). ${desc(c.S)}`};
-}
-function gSouth(){
-  const doy=ri(1,365),S=sun(LOCS[4].lat,doy,12),ok=dir8(S.az+180);
-  return {sc:{loc:4,doy,t:12},view:{sun:0,light:0,shadow:0},txt:'Esta casa está em Maputo, no hemisfério sul. Ao meio-dia solar, para onde aponta a sombra?',
-    opts:['N','S','E','O'].map(d=>({l:NOME[d],ok:d===ok})),
-    e:`Maputo fica a sul do Trópico de Capricórnio, por isso ao meio-dia solar o Sol está sempre a norte e a sombra aponta para sul: o contrário de Lisboa. Neste dia o Sol está a ${num(S.el)}° de altura.`};
-}
+/* jogo */
+const NQ=8;
+const four=ok=>['N','E','S','O'].map(k=>({l:NOME[k],ok:k===ok}));
+const parede=ok=>['N','E','S','O'].map(k=>({l:'Parede '+NOME[k],ok:k===ok}));
+const tempos=ok=>POS.map(p=>({l:p.nome,ok:p.k===ok}));
+const regra={E:'De manhã o Sol está a Este',S:'Ao meio-dia o Sol está a Sul',O:'À tarde o Sol está a Oeste'};
+const G=[
+  p=>({u:p.u,view:{sun:1,light:1,shadow:0},txt:'Olha para o Sol. Para onde vai a sombra da casa?',opts:four(OPOSTO[p.k]),
+    e:`${regra[p.k]}. A sombra vai para o lado contrário: ${NOME[OPOSTO[p.k]]}.`}),
+  p=>({u:p.u,view:{sun:1,light:0,shadow:0},txt:'Olha para o Sol. Que parede da casa está ao sol?',opts:parede(p.k),
+    e:`${regra[p.k]}, por isso é a parede virada a ${NOME[p.k]} que fica ao sol.`}),
+  p=>({u:p.u,view:{sun:0,light:0,shadow:1},txt:'O Sol está escondido. Olha para a sombra: que altura do dia é?',opts:tempos(p.k),
+    e:`A sombra aponta para ${NOME[OPOSTO[p.k]]}, logo o Sol está a ${NOME[p.k]}: ${{E:'é de manhã',S:'é meio-dia',O:'é à tarde'}[p.k]}.`}),
+  p=>({u:p.u,view:{sun:0,light:0,shadow:1},txt:'O Sol está escondido. De que lado está o Sol?',opts:four(p.k),
+    e:`A sombra aponta para ${NOME[OPOSTO[p.k]]}. O Sol está sempre do lado contrário da sombra: ${NOME[p.k]}.`}),
+  p=>({u:0.5,view:{sun:0,light:0,shadow:0},txt:`Em que altura do dia é que a parede virada a ${NOME[p.k]} fica ao sol?`,opts:tempos(p.k),moveTo:p.u,
+    e:`${regra[p.k]}, por isso é ${p.k==='E'?'de manhã':p.k==='S'?'ao meio-dia':'à tarde'} que a parede ${NOME[p.k]} apanha sol.`})];
 const KB=[
- {q:'Em Lisboa, ao meio-dia solar, para onde aponta sempre a sombra da casa?',o:['Norte','Sul','Este','Oeste'],sc:{loc:0,doy:'r',t:12},e:'Lisboa fica a norte do Trópico de Câncer, por isso ao meio-dia solar o Sol está sempre a sul e a sombra aponta para norte. É assim que a sombra do meio-dia ajuda a encontrar o norte.'},
- {q:'Em Lisboa, qual é a fachada que não recebe sol direto em nenhum momento do dia, no inverno?',o:['Fachada Norte','Fachada Sul','Fachada Este','Fachada Oeste'],sc:{loc:0,doy:355,t:12},e:'Entre o equinócio de setembro e o de março o Sol nasce a sul do este e põe-se a sul do oeste: nunca passa para o lado norte. Vê na tira da fachada Norte, em baixo: está vazia.'},
- {q:'No solstício de junho, em Lisboa, onde nasce o Sol?',o:['A norte do este (do lado do nordeste)','Exatamente a este','A sul do este (do lado do sudeste)','A norte'],sc:{loc:0,doy:172,t:5.2},e:'No solstício de junho o Sol nasce com um azimute de cerca de 59°, entre o nordeste e o este. Por isso, de manhã cedo, até a fachada Norte apanha um pouco de sol.'},
- {q:'No solstício de dezembro, em Lisboa, onde nasce o Sol?',o:['A sul do este (do lado do sudeste)','Exatamente a este','A norte do este (do lado do nordeste)','A sul'],sc:{loc:0,doy:355,t:7.6},e:'No solstício de dezembro o Sol nasce com um azimute de cerca de 121°, entre o este e o sudeste. O caminho do Sol é curto e baixo.'},
- {q:'Nos equinócios (março e setembro), onde nasce o Sol?',o:['Praticamente a este','A nordeste','A sudeste','A norte'],sc:{loc:0,doy:79,t:6.2},e:'Nos equinócios a declinação do Sol é quase 0°: em qualquer lugar da Terra o Sol nasce praticamente a este e põe-se praticamente a oeste, e o dia dura cerca de 12 horas.'},
- {q:'Em que dia do ano é mais comprida a sombra ao meio-dia solar, em Lisboa?',o:['21 de dezembro','21 de junho','20 de março','23 de setembro'],sc:{loc:0,doy:355,t:12},e:'No solstício de dezembro o Sol sobe só cerca de 28° ao meio-dia: uma estaca de 1 m dá uma sombra de quase 1,9 m. Em junho o Sol sobe cerca de 75° e a sombra fica com uns 0,27 m.'},
- {q:'Qual é a altura máxima do Sol em Lisboa no solstício de junho?',o:['Cerca de 75°','Cerca de 51°','Cerca de 28°','90° (Sol no zénite)'],sc:{loc:0,doy:172,t:12},e:'Altura ao meio-dia = 90° − latitude + declinação = 90° − 38,7° + 23,4° ≈ 75°. Em Lisboa o Sol nunca chega ao zénite, porque fica fora da zona intertropical.'},
- {q:'Para a sala ser aquecida pelo Sol no inverno, para onde devem estar viradas as janelas, em Lisboa?',o:['Para sul','Para norte','Para este','Para oeste'],sc:{loc:0,doy:355,t:12},e:'No inverno o Sol anda baixo e sempre do lado sul: as janelas a sul recebem sol quase todo o dia. No verão o Sol vai alto ao meio-dia e um beiral ou uma pala chega para fazer sombra.'},
- {q:'A fachada Oeste recebe sol direto…',o:['À tarde','De manhã','Só ao meio-dia','Nunca'],sc:{loc:0,doy:'r',t:16},e:'O Sol aparenta deslocar-se de este para oeste. Depois do meio-dia solar passa para o lado do poente e começa a iluminar a fachada Oeste.'},
- {q:'Em Lisboa, em que período do ano a fachada Norte pode receber sol direto (de manhã cedo e ao fim da tarde)?',o:['Entre o equinócio de março e o de setembro','Só no inverno','Durante todo o ano','Nunca'],sc:{loc:0,doy:172,t:19},e:'Só quando a declinação do Sol é positiva (primavera e verão no hemisfério norte) é que o Sol nasce a norte do este e se põe a norte do oeste. Nessas alturas a fachada Norte apanha sol ao nascer e ao pôr do Sol.'},
- {q:'Na Linha do Equador, num equinócio, ao meio-dia solar, como é a sombra de uma estaca?',o:['Praticamente não há sombra (Sol no zénite)','Muito comprida, para norte','Muito comprida, para sul','Igual à de Lisboa'],sc:{loc:1,doy:79,t:12},e:'No equador, nos equinócios, o Sol passa no zénite ao meio-dia: os raios caem na vertical e a sombra fica debaixo da própria estaca.'},
- {q:'Quanto mais alto está o Sol no céu, a sombra é…',o:['Mais curta','Mais comprida','Sempre do mesmo tamanho','Mais escura mas igual'],sc:{loc:0,doy:172,t:12},e:'O comprimento da sombra de uma estaca de 1 m é 1 ÷ tan(altura do Sol). Com o Sol a 45° a sombra mede 1 m; com o Sol a 75° mede só uns 0,27 m.'}];
-function kq(k){
-  return ()=>({sc:{loc:k.sc.loc,doy:k.sc.doy==='r'?ri(1,365):k.sc.doy,t:k.sc.t},view:{sun:0,light:0,shadow:0},txt:k.q,opts:shuffle(k.o.map((l,i)=>({l,ok:i===0}))),e:k.e});
+  {q:'Onde nasce o Sol?',ok:'E',u:0.1,e:'O Sol nasce a Este (também se diz Nascente).'},
+  {q:'Onde se põe o Sol?',ok:'O',u:0.9,e:'O Sol põe-se a Oeste (também se diz Poente).'},
+  {q:'Ao meio-dia, de que lado está o Sol?',ok:'S',u:0.5,e:'Ao meio-dia o Sol está a Sul.'},
+  {q:'Ao meio-dia, para onde aponta a sombra?',ok:'N',u:0.5,e:'Ao meio-dia o Sol está a Sul, por isso a sombra aponta para Norte. É assim que a sombra ajuda a encontrar o Norte.'}];
+function round(){
+  const qs=[0,1,2,3,4].map(i=>G[i](POS[ri(3)]));
+  shuffle(KB).slice(0,3).forEach(k=>qs.push({u:k.u,view:{sun:0,light:0,shadow:0},txt:k.q,opts:four(k.ok),e:k.e}));
+  return shuffle(qs);
 }
-const CH=[
- ()=>{const tg=D8[[7,0,1][ri(0,2)]],doy=ri(1,365);return {sc:{loc:0,doy,t:8},allow:['t'],ch:1,txt:`Desafio: muda só a hora até a sombra da casa apontar para ${NOME[tg].toLowerCase()}.`,
-   check:()=>{const S=cur();return S.el>2&&dir8(S.az+180)===tg},e:`A sombra aponta para ${NOME[tg].toLowerCase()} quando o Sol está a ${NOME[D8[(D8.indexOf(tg)+4)%8]].toLowerCase()}.`}},
- ()=>({sc:{loc:0,doy:355,t:12},allow:['doy','t'],ch:1,txt:'Desafio: escolhe um dia e uma hora em que a fachada Norte receba sol direto.',
-   check:()=>lit(FAC[0],cur(),0.03),e:'Só acontece entre março e setembro, de manhã cedo ou ao fim da tarde, quando o Sol está a norte do este ou a norte do oeste.'}),
- ()=>{const doy=ri(1,365);return {sc:{loc:0,doy,t:15},allow:['t'],ch:1,txt:'Desafio: muda só a hora para que apenas as fachadas Sul e Este estejam ao sol.',
-   check:()=>{const s=litSet(cur());return s.length===2&&s.includes('S')&&s.includes('E')},e:'Isso acontece de manhã, com o Sol entre o este e o sul (a sudeste).'}},
- ()=>{const doy=ri(1,365);return {sc:{loc:0,doy,t:8.5},allow:['t'],ch:1,txt:'Desafio: escolhe a hora em que a sombra da casa é a mais curta do dia.',
-   check:()=>Math.abs(st.t-12)<0.35,e:'A sombra mais curta é ao meio-dia solar (12h), quando o Sol está no ponto mais alto, a sul.'}},
- ()=>({sc:{loc:0,doy:20,t:9},allow:['doy','t'],ch:1,txt:'Desafio: põe o Sol o mais alto possível no céu de Lisboa (escolhe o dia e a hora).',
-   check:()=>cur().el>=73.8,e:'O Sol chega mais alto no solstício de junho, ao meio-dia solar: cerca de 75°.'})];
-function solve(q){
-  const ds=q.allow.includes('doy')?[172,150,200,120,230,100,260]:[st.doy];
-  for(const d of ds)for(let t=4;t<=20;t+=0.05){st.doy=d;st.t=t;if(q.check())return}
-}
-
-let mode='ex',round=[],qi=0,score=0,Q=null,tries=0;
-const NQ=10;
+let mode='ex',qs=[],qi=0,score=0,Q=null;
 function setMode(m){
-  mode=m;stopPlay();
+  mode=m;stopAnim();
   $('#tabEx').classList.toggle('on',m==='ex');$('#tabJg').classList.toggle('on',m==='jg');
   $('#quiz').hidden=m==='ex';
-  if(m==='ex'){document.body.classList.remove('ask');view={sun:1,light:1,shadow:1};lock(ALL);update()}
-  else startGame();
-}
-function startGame(){
-  const ks=shuffle(KB).slice(0,2),cs=shuffle(CH).slice(0,2);
-  round=shuffle([gFac,gFac,gShadow,gSunHidden,gTime,gSouth,kq(ks[0]),kq(ks[1])]).concat(cs);
-  qi=0;score=0;showQ();
+  if(m==='ex'){document.body.classList.remove('ask');view={sun:1,light:1,shadow:1};readouts();draw()}
+  else{qs=round();qi=0;score=0;showQ()}
 }
 function showQ(){
-  Q=round[qi]();tries=0;
-  Object.assign(st,Q.sc);st.t=Q.sc.t;view={...Q.view};if(Q.ch)view={sun:1,light:1,shadow:1};
-  sync();lock(Q.allow||[]);document.body.classList.add('ask');
-  const L=LOCS[st.loc];
-  const where=`${L.n.split(' (')[0]} · ${fmtDate(st.doy)}`+(Q.hideTime||Q.ch?'':` · ${fmtH(st.t)} hora solar`+(L.id==='lis'?` (≈ ${fmtH(legal(st.doy,st.t))} no relógio)`:''));
+  Q=qs[qi];Q.done=0;document.body.classList.add('ask');view={...Q.view};st.u=Q.u;
   $('#quiz').innerHTML=`<div class="qhead"><span>Pergunta ${qi+1} de ${NQ}</span><span>Pontos: ${score}</span></div>
    <div class="prog"><i style="width:${qi/NQ*100}%"></i></div>
-   <p class="where">${Q.sc.doy&&!KB.some(k=>k.q===Q.txt)?where:''}</p><h2 class="qt">${Q.txt}</h2>
-   <div class="opts">${(Q.opts||[]).map((o,i)=>`<button type="button" data-i="${i}">${o.l}</button>`).join('')}</div>
-   ${Q.multi?'<button type="button" class="main" id="ok">Confirmar</button>':''}
-   ${Q.ch?'<button type="button" class="main" id="ver">Verificar</button><button type="button" class="ghost" id="giveup">Mostrar solução</button>':''}
+   <h2 class="qt">${Q.txt}</h2>
+   <div class="opts" ${Q.opts.length===3?'style="grid-template-columns:minmax(0,1fr)"':''}>${Q.opts.map((o,i)=>`<button type="button" data-i="${i}">${o.l}</button>`).join('')}</div>
    <div id="fb"></div>`;
-  $('#quiz').querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
-    if(Q.done)return;
-    if(Q.multi)b.classList.toggle('sel');else answer([+b.dataset.i]);
-  }));
-  if(Q.multi)$('#ok').addEventListener('click',()=>answer([...$('#quiz').querySelectorAll('.opts .sel')].map(b=>+b.dataset.i)));
-  if(Q.ch){$('#ver').addEventListener('click',verify);$('#giveup').addEventListener('click',()=>{solve(Q);sync();finish(false)})}
-  update(false);
+  $('#quiz').querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i)));
+  draw();
   $('#quiz').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-function answer(sel){
-  if(Q.done)return;
-  const good=Q.opts.every((o,i)=>o.ok===sel.includes(i));
-  $('#quiz').querySelectorAll('.opts button').forEach((b,i)=>{const o=Q.opts[i];if(o.ok)b.classList.add('ok');else if(sel.includes(i))b.classList.add('no');b.disabled=!o.ok&&!sel.includes(i)});
-  finish(good);
-}
-function verify(){
-  if(Q.check())return finish(true);
-  tries++;
-  if(tries>=3){solve(Q);sync();return finish(false)}
-  $('#fb').innerHTML=`<p class="fb-no">Ainda não. Tenta outra vez (${3-tries} ${3-tries===1?'tentativa':'tentativas'}).</p>`;
-}
-function finish(good){
-  Q.done=1;if(good)score++;
-  view={sun:1,light:1,shadow:1};document.body.classList.remove('ask');lock(ALL);
-  ['ok','ver','giveup'].forEach(id=>{const b=document.getElementById(id);if(b)b.remove()});
+function answer(i){
+  if(Q.done)return;Q.done=1;
+  const good=Q.opts[i].ok;if(good)score++;
+  $('#quiz').querySelectorAll('.opts button').forEach((b,j)=>{if(Q.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no');b.disabled=j!==i&&!Q.opts[j].ok});
+  view={sun:1,light:1,shadow:1};if(Q.moveTo!==undefined)st.u=Q.moveTo;draw();
   const last=qi===NQ-1;
   $('#fb').innerHTML=`<p class="${good?'fb-ok':'fb-no'}">${good?'Certo!':'Não foi desta.'}</p><p>${Q.e}</p>
-   <p class="note">Agora a cena mostra tudo: podes mexer no dia e na hora para confirmar.</p>
    <button type="button" class="main" id="next">${last?'Ver resultado':'Pergunta seguinte'}</button>`;
   $('#quiz .qhead span:last-child').textContent='Pontos: '+score;
   $('#next').addEventListener('click',()=>{qi++;qi<NQ?showQ():endGame()});
-  update();
 }
 function endGame(){
-  let best=0;try{best=+localStorage.getItem('casaSolBest')||0;if(score>best)localStorage.setItem('casaSolBest',score)}catch(e){}
-  const msg=score>=9?'Excelente! Já dominas o movimento aparente do Sol.':score>=6?'Muito bem! Mais uma ronda e ficas perito.':'Explora um pouco mais e volta a tentar: o Sol não muda de regras.';
-  $('#quiz').innerHTML=`<div class="end"><p class="where">Resultado</p><b>${score}/${NQ}</b><p>${msg}</p>
-   <p class="note">Melhor resultado neste dispositivo: ${Math.max(best,score)}/${NQ}</p>
-   <button type="button" class="main" id="again">Jogar outra vez</button><button type="button" class="ghost" id="back">Voltar a explorar</button></div>`;
-  $('#again').addEventListener('click',startGame);$('#back').addEventListener('click',()=>setMode('ex'));
+  const msg=score>=7?'Excelente! Já sabes as regras do Sol.':score>=5?'Muito bem! Mais uma ronda e ficas perito.':'Revê as regras do Sol e tenta outra vez.';
+  $('#quiz').innerHTML=`<div class="end"><p>Resultado</p><b>${score}/${NQ}</b><p>${msg}</p>
+   <button type="button" class="main" id="again">Jogar outra vez</button> <button type="button" id="back" style="margin-top:14px">Voltar a explorar</button></div>`;
+  $('#again').addEventListener('click',()=>setMode('jg'));$('#back').addEventListener('click',()=>setMode('ex'));
 }
 $('#tabEx').addEventListener('click',()=>setMode('ex'));
 $('#tabJg').addEventListener('click',()=>setMode('jg'));
 
-sync();lock(ALL);readouts();strips();
+readouts();
 const ro=new ResizeObserver(resize);ro.observe(fig);
 if(document.fonts)document.fonts.ready.then(draw);
 }
