@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa mental — Desenvolvimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atlas escolar — o mesmo estilo da página «Desenvolvidos e em desenvolvimento».
+   IDEA: um mapa mental desenhado como um mapa: centro, quatro «regiões» (ramos) e lugares por descobrir.
+   PICTURE: o próprio mapa, com espaços numerados em branco que se revelam ao toque.
+   COLOUR+TYPE: papel cartográfico, oceano #0d3b5e; um matiz por ramo (ouro, azul, verde, terracota). Fraunces + Atkinson + IBM Plex Mono.
+   LAYOUT: cabeçalho curto, mapa a toda a largura, painel de definição por cima; em telemóvel, lista por ramos. */
+:root{color-scheme:light dark;--bg:light-dark(#f3eddf,#0f1a22);--panel:light-dark(#fbf7ee,#16242e);--ink:light-dark(#1d2b33,#ebe5d6);--soft:light-dark(#5d6a6f,#a3afb3);--line:light-dark(#cfc3a8,#34495a);--grid:light-dark(#0d3b5e10,#ffffff0a);--sea:#0d3b5e;--c1:light-dark(#a8741a,#e2b04f);--c2:light-dark(#1b5e8c,#6fb6e6);--c3:light-dark(#2e7a4a,#79c99a);--c4:light-dark(#a8541c,#e9a066);--hyp:linear-gradient(90deg,#2f7d4f,#6fa75a,#b7cc75,#ead98f,#d9a95f,#b1743f,#7e4a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Arial,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 48px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d9a95f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;background:radial-gradient(ellipse at 80% 20%,#1d5f8a 0,#0d3b5e 55%,#082a44 100%);color:#fff;padding:22px max(4vw,16px) 26px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--hyp)}
+.hw{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+header .k{font:600 13px "IBM Plex Mono",monospace;color:#bfe0f2;margin:0 0 6px}
+header h1{font-size:clamp(26px,3.6vw,40px);margin:0}header h1 em{font-style:italic;font-weight:500;color:#ead98f}
+header p.l{margin:6px 0 0;color:#e3eef5;max-width:62ch;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button{min-height:44px;border-radius:6px;border:1px solid #ffffff66;background:#ffffff14;color:#fff;padding:8px 14px;font-size:15px}
+.bar button:hover{background:#ead98f;color:#0d3b5e;border-color:#ead98f}
+#prog{font:600 14px "IBM Plex Mono",monospace;color:#ead98f;align-self:center}
+</style>
+<header><div class="hw">
+<div><p class="k">Geografia · 9.º ano · Contrastes de desenvolvimento</p>
+<h1>Mapa mental: <em>conceitos do desenvolvimento</em></h1>
+<p class="l">Desenha no caderno o mapa com os espaços numerados. Toca num espaço para descobrir o conceito; toca outra vez para ver a definição e copiá-la.</p></div>
+<div class="bar"><span id="prog" aria-live="polite"></span><button id="seg" type="button">Revelar o seguinte</button><button id="tudo" type="button">Revelar tudo</button><button id="limpa" type="button">Pôr em branco</button><button id="imp" type="button">Imprimir em branco</button></div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:22px max(3vw,12px) 30px}
+.mapa{position:relative;aspect-ratio:1200/760;width:min(100%,calc((100vh - 40px)*1200/760));margin:0 auto;container-type:inline-size;background:var(--panel);border:1px solid var(--ink);outline:5px double var(--line);outline-offset:6px;box-shadow:0 18px 40px -24px #0d3b5e66}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.no{position:absolute;transform:translate(-50%,-50%);width:16.5cqw;min-height:5.2cqw;padding:.5cqw .8cqw;border-radius:.7cqw;border:.2cqw dashed var(--c);background:var(--panel);font-size:1.42cqw;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .25s,transform .25s}
+.no:hover{transform:translate(-50%,-50%) scale(1.04)}
+.no .n{position:absolute;top:-1.3cqw;left:-1.3cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 1.25cqw "IBM Plex Mono",monospace}
+.no .t{opacity:0;font-weight:700}
+.no.on{border-style:solid;background:color-mix(in srgb,var(--c) 14%,var(--panel))}.no.on .t{opacity:1}
+.no.on::after{content:"definição ›";position:absolute;bottom:-1.25cqw;right:.6cqw;font:600 .95cqw "IBM Plex Mono",monospace;color:var(--c);background:var(--panel);padding:0 .3cqw}
+.no.ramo{width:19cqw;min-height:6.2cqw;border-width:.3cqw;font:800 1.9cqw Fraunces,Georgia,serif}
+.no.ramo.on{background:var(--c);color:#fff}.no.ramo.on::after{content:none}
+.no.ramo .n{background:var(--panel);color:var(--c);border:.2cqw solid var(--c)}
+.centro{position:absolute;left:50%;top:49.3%;transform:translate(-50%,-50%);width:22cqw;aspect-ratio:1.9;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#1d5f8a,#0d3b5e 70%);color:#fff;display:grid;place-items:center;text-align:center;font:800 2.2cqw/1.08 Fraunces,Georgia,serif;box-shadow:0 0 0 .5cqw var(--panel),0 0 0 .7cqw var(--sea)}
+.centro span{display:block;font:500 1.15cqw "IBM Plex Mono",monospace;color:#ead98f;margin-top:.5cqw}
+.lista{display:none}
+@media(max-width:760px){.mapa{display:none}.lista{display:block}}
+.lista section{margin:0 0 22px}.lista h2{font-size:20px;display:flex;gap:10px;align-items:center}
+.lista .no{position:relative;transform:none;width:100%;min-height:52px;font-size:17px;padding:10px 12px 10px 52px;border-width:2px;border-radius:8px;margin:0 0 10px;justify-content:flex-start;text-align:left}
+.lista .no:hover{transform:none}
+.lista .no .n{top:50%;left:10px;transform:translateY(-50%);width:32px;height:32px;font-size:14px}
+.lista .no.on::after{bottom:auto;top:50%;transform:translateY(-50%);right:10px;font-size:12px}
+.lista .no.ramo{font-size:19px;min-height:56px;border-width:3px}
+.lista .no.ramo.on{background:var(--c);color:#fff}
+.lista .no[data-k]{padding-right:92px}
+.rod{margin-top:30px;font-size:14px;color:var(--soft)}.rod p{margin:4px 0}.cred{font:13px "IBM Plex Mono",monospace}
+</style>
+<main>
+<div class="mapa" id="mapa"><svg id="fios" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="centro">Contrastes de desenvolvimento<span>9.º ano · U1</span></div></div>
+<div class="lista" id="lista"></div>
+<div class="rod">
+<p><b>De onde vêm as definições:</b> aulas «Crescer não é o mesmo que desenvolver» (Aula 1) e «Medir a riqueza: PIB, PNB e RNB» (Aula 2) do subtema Contrastes de Desenvolvimento, adaptadas dos manuais GEO+ 9, GeoVisão 9 e Check-in 9; glossário do trabalho «Conceitos de Economia e Desenvolvimento». A definição de subnutrição segue a FAO.</p>
+<p class="cred">Powered by Claude IA &amp; Ideias&amp;Soltas — concepção de produtos multimédia</p>
+</div>
+</main>
+
+<style>
+.vel{position:fixed;inset:0;background:#06192a99;display:grid;place-items:center;padding:16px;z-index:9}
+.vel[hidden]{display:none}
+.def{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--ink);outline:4px double var(--line);outline-offset:5px;border-top:10px solid var(--c);padding:24px clamp(18px,4vw,36px) 22px}
+.def .r{font:600 13px "IBM Plex Mono",monospace;color:var(--c)}
+.def h3{font-size:clamp(26px,4vw,38px);margin:6px 0 14px}
+.def blockquote{margin:0 0 14px;font-size:clamp(18px,2.2vw,23px);line-height:1.45;border-left:5px solid var(--c);padding:4px 0 4px 16px}
+.def .ex{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:6px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.def .ex b{color:var(--c)}
+.def .o{font:13px "IBM Plex Mono",monospace;color:var(--soft);margin:0 0 16px}
+.def .ac{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.def .ac button{min-height:46px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);padding:8px 16px;font-weight:700}
+.def .ac .p{background:var(--sea);color:#fff;border-color:var(--sea)}
+.x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+@media print{header,.rod,.vel{display:none!important}body{background:#fff}main{padding:0}.mapa{display:block!important;outline:none;box-shadow:none}.lista{display:none!important}.no .t{opacity:0!important}.no{background:#fff!important;border-style:dashed!important;color:#000}.no::after{content:none!important}}
+</style>
+<div class="vel" id="vel" hidden><div class="def" id="def" role="dialog" aria-modal="true" aria-labelledby="dt">
+<button class="x" id="fx" type="button" aria-label="Fechar">×</button>
+<div class="r" id="dr"></div><h3 id="dt"></h3><blockquote id="dd"></blockquote><p class="ex" id="dx"></p><p class="o" id="do"></p>
+<div class="ac"><button id="dant" type="button">‹ Anterior</button><button class="p" id="dseg" type="button">Seguinte ›</button></div>
+</div></div>
+
+<script>
+{
+// Ramos: [letra, nome, cor, x, y]
+const R=[
+["A","Riqueza e indicadores económicos","--c1",360,215],
+["B","Desenvolvimento","--c2",840,215],
+["C","Condições de vida","--c3",360,555],
+["D","Alimentação","--c4",840,555]];
+// Conceitos: [n, ramo, termo, x, y, definição, nota, origem]
+const C=[
+[1,0,"Crescimento económico",135,70,"Aumento da produção de bens e serviços e consequente aumento do consumo.","<b>Natureza:</b> quantitativa e unidimensional — mede quantidades e é fácil de medir (PIB, PNB). O crescimento é o <b>meio</b>; o desenvolvimento humano é o <b>fim</b>.","Aula 1 · ponto 3.1"],
+[2,0,"PIB — Produto Interno Bruto",375,62,"Valor do total de bens e serviços produzidos num país ou região por todos os agentes económicos (nacionais e estrangeiros) a operar nesse país ou região, durante um certo período, normalmente um ano.","<b>Critério da localização:</b> o PIB pergunta «<i>onde</i> se produziu?».","Aula 2 · ponto 3.1"],
+[3,0,"PNB — Produto Nacional Bruto",605,92,"Valor do total de bens e serviços produzidos pelos agentes económicos nacionais de um país, independentemente de estarem a operar dentro ou fora do país, durante um dado período, normalmente um ano.","<b>Critério da nacionalidade:</b> o PNB pergunta «<i>quem</i> produziu?». Ex.: o que ganha um emigrante português em França conta no PNB de Portugal.","Aula 2 · ponto 3.1"],
+[4,0,"RNB — Rendimento Nacional Bruto",120,205,"Rendimento total obtido pelos residentes de um país na realização das suas atividades económicas dentro e fora do seu país. Não inclui movimentos de capitais (empréstimos ou saídas de capitais).","<b>Atenção:</b> hoje as estatísticas internacionais (Banco Mundial, PNUD) usam o RNB em vez do PNB.","Aula 2 · ponto 3.1"],
+[5,0,"Rendimento nacional",130,335,"Soma dos rendimentos (salários, rendas, juros e lucros) recebidos, num ano, pelos residentes de um país em resultado da atividade produtiva.","<b>Pensa:</b> que rendimentos recebe a tua família? Salários, rendas, juros…","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[6,0,"Per capita",380,355,"O PIB per capita refere-se ao valor do PIB dividido pela população absoluta; o mesmo se aplica ao PNB e ao RNB.","<b>Porquê dividir?</b> Para comparar países com populações muito diferentes: um país pode ter um PIB enorme, mas, dividido por muitos habitantes, cada um fica com pouco.","Aula 2 · ponto 3.1"],
+[7,1,"Desenvolvimento humano",850,62,"Melhoria do bem-estar e da qualidade de vida das populações, que ocorre quando os benefícios do crescimento económico são equitativamente distribuídos por toda a população.","<b>Natureza:</b> qualitativa e multidimensional (dimensões económica, social, cultural, ambiental e política) — por isso é mais difícil de medir.","Aula 1 · ponto 3.2"],
+[8,1,"Desenvolvimento económico",1078,95,"Processo que, além do crescimento da produção, melhora de forma duradoura as condições de vida de toda a população (saúde, educação, rendimento, igualdade).","<b>Mudança qualitativa:</b> não basta produzir mais. O IDH é um dos indicadores usados para o medir.","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[9,1,"Desenvolvimento sustentável",1080,240,"Forma de desenvolvimento que satisfaz as necessidades presentes sem comprometer a capacidade de as gerações futuras satisfazerem as suas próprias necessidades.","<b>Três esferas:</b> sociedade, ambiente e economia. Daqui nascem os Objetivos de Desenvolvimento Sustentável (ODS).","Aula 1 · ponto 3.5"],
+[10,2,"Necessidades básicas",125,455,"Necessidades do ser humano para a sua sobrevivência, tais como as necessidades fisiológicas e de segurança.","<b>Pirâmide de Maslow:</b> são os dois patamares da base (fisiológicas e segurança). São objetivas: estão satisfeitas ou não.","Aula 1 · pontos 3.3 e 3.4"],
+[11,2,"Nível de vida",120,605,"Capacidade que um indivíduo tem em adquirir um conjunto de bens e serviços através do seu rendimento ou salário médio.","<b>Natureza:</b> sobretudo económica — avalia-se com indicadores económicos (rendimento, salário médio).","Aula 1 · ponto 3.3, Quadro 5"],
+[12,2,"Bem-estar",320,705,"Traduz o grau de satisfação das necessidades básicas, físicas, intelectuais e espirituais de uma população.","<b>Natureza:</b> subjetiva, individual e coletiva — depende de como as pessoas se sentem.","Aula 1 · ponto 3.3, Quadro 5"],
+[13,2,"Qualidade de vida",565,700,"Condições de vida e de bem-estar de uma população. Resulta da interação de quatro dimensões: económica, sociocultural, ambiental e política.","<b>Erro a evitar:</b> um país pode ter nível de vida elevado e qualidade de vida comprometida (poluição, insegurança, falta de liberdade).","Aula 1 · ponto 3.3, Quadro 5"],
+[14,3,"Fome",1078,455,"Sensação de desconforto causada pela falta de alimentos. Quando é permanente, a FAO considera-a fome crónica, que corresponde à subnutrição.","<b>Distingue:</b> ter fome num dia ≠ fome como problema de um país.","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[15,3,"Subnutrição",1078,605,"Situação em que o consumo habitual de alimentos não fornece a energia necessária para uma vida ativa e saudável.","<b>Onde é mais grave:</b> nos países em desenvolvimento (ex.: grande parte da África Subsariana). Definição da FAO.","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[16,3,"Sobrenutrição",845,705,"Consumo de alimentos (sobretudo calorias, gorduras e açúcares) acima das necessidades do organismo, que provoca excesso de peso e obesidade e aumenta o risco de doenças.","<b>Onde é mais frequente:</b> nos países desenvolvidos e nos países ricos em petróleo (ex.: Catar).","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"]];
+const $=id=>document.getElementById(id);
+const ramoOn=[0,0,0,0],on=new Set();let aberto=-1;
+// Fios
+const cx=600,cy=375;
+$("fios").innerHTML=R.map(([,, c,x,y])=>`<path d="M${cx} ${cy} Q${(cx+x)/2} ${y} ${x} ${y}" stroke="var(${c})" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>`).join("")+
+ C.map(([,r,,x,y])=>{const[, , c,bx,by]=R[r];return `<path d="M${bx} ${by} Q${(bx+x)/2} ${by} ${x} ${y}" stroke="var(${c})" stroke-width="2.5" fill="none" stroke-dasharray="7 6" opacity=".7"/>`}).join("");
+// Nós (mapa + lista)
+const pct=(x,y)=>`left:${x/12}%;top:${y/7.6}%`;
+const bRamo=(i,pos)=>{const[l,n,c,x,y]=R[i];return `<button type="button" class="no ramo" data-r="${i}" style="--c:var(${c});${pos?pct(x,y):""}" aria-label="Ramo ${l}"><span class="n">${l}</span><span class="t">${n}</span></button>`};
+const bConc=(k,pos)=>{const[n,r,t,x,y]=C[k];return `<button type="button" class="no" data-k="${k}" style="--c:var(${R[r][2]});${pos?pct(x,y):""}" aria-label="Espaço ${n}"><span class="n">${n}</span><span class="t">${t}</span></button>`};
+$("mapa").insertAdjacentHTML("beforeend",R.map((_,i)=>bRamo(i,1)).join("")+C.map((_,k)=>bConc(k,1)).join(""));
+$("lista").innerHTML=R.map((_,i)=>`<section>${bRamo(i,0)}${C.map((c,k)=>c[1]===i?bConc(k,0):"").join("")}</section>`).join("");
+function pinta(){
+ document.querySelectorAll(".no.ramo").forEach(b=>{const i=+b.dataset.r;b.classList.toggle("on",!!ramoOn[i]);b.setAttribute("aria-label",ramoOn[i]?R[i][1]:"Ramo "+R[i][0])});
+ document.querySelectorAll(".no[data-k]").forEach(b=>{const k=+b.dataset.k,v=on.has(k);b.classList.toggle("on",v);b.setAttribute("aria-label",v?C[k][2]+" — ver definição":"Espaço "+C[k][0])});
+ $("prog").textContent=`${on.size} de ${C.length} conceitos`;
+}
+function abre(k){aberto=k;const[n,r,t,,,d,x,o]=C[k];on.add(k);ramoOn[r]=1;pinta();
+ $("def").style.setProperty("--c",`var(${R[r][2]})`);$("dr").textContent=`${n} · Ramo ${R[r][0]} — ${R[r][1]}`;$("dt").textContent=t;
+ $("dd").textContent=`«${d}»`;$("dx").innerHTML=x;$("do").textContent="Onde estudaste: "+o;
+ $("dant").disabled=k===0;$("dseg").disabled=k===C.length-1;$("vel").hidden=false;$("dseg").focus()}
+function fecha(){$("vel").hidden=true;const b=document.querySelector(`.mapa .no[data-k="${aberto}"]`);aberto=-1}
+document.addEventListener("click",e=>{const b=e.target.closest(".no");if(!b)return;
+ if(b.dataset.r!==undefined){const i=+b.dataset.r;ramoOn[i]=ramoOn[i]?0:1;pinta();return}
+ const k=+b.dataset.k;if(on.has(k))abre(k);else{on.add(k);ramoOn[C[k][1]]=1;pinta()}});
+$("fx").onclick=fecha;$("vel").onclick=e=>{if(e.target===$("vel"))fecha()};
+$("dseg").onclick=()=>{if(aberto<C.length-1)abre(aberto+1)};$("dant").onclick=()=>{if(aberto>0)abre(aberto-1)};
+document.addEventListener("keydown",e=>{if($("vel").hidden)return;if(e.key==="Escape")fecha();if(e.key==="ArrowRight")$("dseg").click();if(e.key==="ArrowLeft")$("dant").click()});
+$("seg").onclick=()=>{for(let k=0;k<C.length;k++)if(!on.has(k)){on.add(k);ramoOn[C[k][1]]=1;pinta();return}};
+$("tudo").onclick=()=>{C.forEach((_,k)=>on.add(k));ramoOn.fill(1);pinta()};
+$("limpa").onclick=()=>{on.clear();ramoOn.fill(0);pinta()};
+$("imp").onclick=()=>{try{window.print()}catch(e){}};
+pinta();
+}
+</script>
+</body>
+</html>
