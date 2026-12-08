@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrastes de desenvolvimento — indicadores, mapa mental e países</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Página única: 1. Quadro-síntese dos países · 2. Indicadores simples e compostos · 3. Mapa mental · 4. Comparador · Fontes.
+   Estilo «atlas escolar» das páginas «Desenvolvidos e em desenvolvimento» e «Mapa mental». */
+:root{color-scheme:light dark;--bg:light-dark(#f3eddf,#0f1a22);--panel:light-dark(#fbf7ee,#16242e);--ink:light-dark(#1d2b33,#ebe5d6);--soft:light-dark(#5d6a6f,#a3afb3);--line:light-dark(#cfc3a8,#34495a);--grid:light-dark(#0d3b5e10,#ffffff0a);--sea:#0d3b5e;--dev:light-dark(#1b5e8c,#6fb6e6);--devbg:light-dark(#dcebf4,#16344a);--sub:light-dark(#a8541c,#e9a066);--subbg:light-dark(#f4e1cc,#3b2617);--ver:light-dark(#2e7a4a,#79c99a);--verbg:light-dark(#dcefe2,#173527);--amar:light-dark(#fbf0cf,#3a3115);--ok:light-dark(#2e7a3a,#86d293);--bad:light-dark(#b3261e,#f08a82);--c1:light-dark(#a8741a,#e2b04f);--c2:light-dark(#1b5e8c,#6fb6e6);--c3:light-dark(#2e7a4a,#79c99a);--c4:light-dark(#a8541c,#e9a066);--hyp:linear-gradient(90deg,#2f7d4f,#6fa75a,#b7cc75,#ead98f,#d9a95f,#b1743f,#7e4a2c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Arial,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 48px);hyphens:auto;-webkit-hyphens:auto}
+p{text-align:justify}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.4vw,54px)}h2{font-size:clamp(25px,3.4vw,36px);display:flex;align-items:center;gap:14px}
+h2 .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font:600 19px "IBM Plex Mono",monospace;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--sea)}
+h3.sub{font-size:clamp(20px,2.4vw,25px);margin:34px 0 12px;color:var(--sea)}
+:root .sub{color:light-dark(#0d3b5e,#bfe0f2)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px;scroll-behavior:smooth}a{color:var(--dev)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d9a95f;outline-offset:2px}
+.intro{max-width:78ch;margin-top:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:4px 0;text-align:start}.stack td::before{content:attr(data-l);display:block;font-weight:700;font-size:13px;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- ============ CABEÇALHO ============ -->
+<style>
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#1d5f8a 0,#0d3b5e 55%,#082a44 100%);color:#fff;padding:clamp(30px,5vw,60px) max(5vw,16px) clamp(40px,5vw,64px)}
+header svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+header .wrap{position:relative}
+header .k{font:600 14px "IBM Plex Mono",monospace;color:#bfe0f2;margin:0 0 10px}header p.l{max-width:64ch;margin:0;color:#e3eef5;font-size:18px;text-align:left}
+header h1 em{font-style:italic;font-weight:500;color:#ead98f}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--hyp)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}nav a{color:#fff;background:#ffffff14;border:1px solid #ffffff55;border-radius:6px;padding:9px 16px;text-decoration:none;font-size:15px;backdrop-filter:blur(2px)}nav a:hover{background:#ead98f;color:#0d3b5e;border-color:#ead98f}
+.rosa{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);width:clamp(90px,14vw,150px);opacity:.9}
+@media(max-width:860px){.rosa{display:none}}
+</style>
+<header>
+<svg class="topo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#9fd0ec" stroke-width="1.2">
+<g id="cv"><path d="M820 200c0-70 70-120 150-115s140 60 130 130-90 110-170 100-110-50-110-115z"/><path d="M850 205c0-50 55-90 115-85s105 45 98 98-68 82-128 75-85-38-85-88z"/><path d="M880 208c0-32 38-58 82-55s75 30 70 66-48 55-92 50-60-26-60-61z"/><path d="M910 210c0-16 22-30 48-28s44 16 41 36-28 30-54 27-35-14-35-35z"/></g>
+<path d="M-20 330c120-40 220 10 330-20s200-90 320-60 190 70 300 40"/><path d="M-20 360c140-30 240 20 350-10s210-80 330-50 200 70 320 40"/><path d="M-20 300c110-50 200 0 300-30s180-100 300-75 170 60 280 30"/>
+<path d="M60 60c80-30 160 10 230-10s130-40 200-20"/><path d="M40 90c90-25 170 15 250-5s150-35 220-15"/>
+<use href="#cv" transform="translate(-700 -60) scale(.8)"/>
+</svg>
+<svg class="rosa" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="none" stroke="#ead98f" stroke-width="1"/><circle r="36" fill="none" stroke="#ead98f55" stroke-width="6" stroke-dasharray="1 4.65"/><path d="M0-42L7 0 0 42-7 0z" fill="#ead98f"/><path d="M-42 0L0 7 42 0 0-7z" fill="#ffffff99"/><path d="M0-42L7 0H-7z" fill="#fff"/><text y="-30" text-anchor="middle" font-size="9" font-family="Fraunces,serif" font-weight="800" fill="#0d3b5e" dy="3">N</text></svg>
+<div class="wrap">
+<p class="k">Geografia · 9.º ano · Contrastes de desenvolvimento</p>
+<h1>Medir e comparar<br>o <em>desenvolvimento</em></h1>
+<p class="l">Começa pelas principais diferenças entre países desenvolvidos e em desenvolvimento, aprende como se mede o desenvolvimento, organiza os conceitos no mapa mental e, no fim, compara países lado a lado.</p>
+<nav><a href="#quadro">1. Quadro-síntese</a><a href="#indicadores">2. Indicadores</a><a href="#mapa-sec">3. Mapa mental</a><a href="#comparador">4. Comparador</a><a href="#fontes">Fontes</a></nav>
+</div></header>
+
+<!-- ============ 1. QUADRO-SÍNTESE DOS PAÍSES ============ -->
+<style>
+.prancha{background:var(--panel);border:1px solid var(--ink);outline:5px double var(--line);outline-offset:6px;padding:4px;margin:14px 0 0;box-shadow:0 18px 40px -24px #0d3b5e66}
+.leg{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:15px;margin:0 0 18px}
+.leg span{display:inline-flex;align-items:center;gap:8px}.leg i{width:26px;height:16px;border:1px solid var(--ink);display:inline-block}
+.leg b{font:600 13px "IBM Plex Mono",monospace;color:var(--soft)}
+.leg .d i,.leg .is i{background:var(--dev)}.leg .s i{background:repeating-linear-gradient(45deg,var(--sub) 0 3px,var(--subbg) 3px 6px)}.leg .ic i{background:var(--ver)}
+.q{width:100%;border-collapse:collapse}
+.q th,.q td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.q tbody tr:last-child td{border-bottom:0}
+.q thead th{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:800;padding-block:16px}
+.q thead th:first-child{font:600 13px "IBM Plex Mono",monospace;color:var(--soft);vertical-align:bottom}
+.q thead th.d,.q thead th.is{background:var(--dev);color:#fff}.q thead th.s{background:var(--sub);color:#fff}.q thead th.ic{background:var(--ver);color:#fff}
+.q td:first-child{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;width:17%;color:light-dark(#0d3b5e,#bfe0f2)}
+.q td.d,.q td.is{background:var(--devbg);width:41.5%;border-left:4px solid var(--dev)}.q td.s{background:var(--subbg);width:41.5%;border-left:4px solid var(--sub)}.q td.ic{background:var(--verbg);width:41.5%;border-left:4px solid var(--ver)}
+.q td.comum{background:var(--amar);border-left:4px solid #d9a95f;text-align:center}
+.q small{display:block;font:13.5px/1.45 "IBM Plex Mono",monospace;color:var(--soft);margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}
+.q td p{margin:0 0 .5em;text-align:left}.q td p:last-child{margin:0}
+.idh{width:100%;border-collapse:collapse}
+.idh th,.idh td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.idh thead th{background:var(--sea);color:#fff;font:800 18px Fraunces,Georgia,serif}
+.idh td:first-child{font-weight:700;width:32%}
+.idh tbody tr:last-child td{border-bottom:0}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.classe{border-radius:4px;padding:12px;text-align:center;color:#fff;font:800 18px Fraunces,Georgia,serif;border:1px solid var(--ink)}
+.classe span{display:block;font:600 14px "IBM Plex Mono",monospace;margin-top:4px}
+.me{background:#1b5e20}.el{background:#43a047}.md{background:#f9a825;color:#222}.bx{background:#c62828}
+.memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:10px}
+.cartao{padding:16px 18px;font-size:17px;border:1px solid var(--ink);outline:3px double var(--line);outline-offset:4px;background:var(--panel)}
+.cartao.is{border-left:8px solid var(--dev)}.cartao.ic{border-left:8px solid var(--ver)}
+.cartao b.t{display:block;font:800 20px Fraunces,Georgia,serif;margin-bottom:4px}
+.nota{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px 16px 64px;margin:34px 0 0;max-width:82ch}
+.nota::before{content:"!";position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--sub);color:#fff;display:grid;place-items:center;font:800 18px Fraunces,serif}
+@media(max-width:600px){.q td,.q td:first-child,.q td.d,.q td.s,.q td.is,.q td.ic{width:auto;padding:10px 12px}.q td.d,.q td.s,.q td.is,.q td.ic{border-left-width:6px}.q td.comum{text-align:left}.q tr{gap:0;padding:0!important;border-bottom:2px solid var(--line)}.prancha{outline-offset:3px}.idh td:first-child{width:40%}}
+</style>
+<section class="band" id="quadro"><div class="wrap">
+<h2><span class="n">1</span>Países desenvolvidos e países em desenvolvimento</h2>
+<p class="intro">Lê o quadro com as principais diferenças entre os dois grupos de países. Os exemplos usam indicadores de desenvolvimento: no ponto 2 vais ver o que são e como se distinguem.</p>
+<div class="leg"><b>Legenda</b><span class="d"><i></i>Países desenvolvidos</span><span class="s"><i></i>Países em desenvolvimento</span></div>
+<div class="prancha"><table class="q stack">
+<thead><tr><th>Característica</th><th class="d">Países desenvolvidos</th><th class="s">Países em desenvolvimento</th></tr></thead>
+<tbody>
+<tr><td>Riqueza</td><td class="d">Rendimento por habitante elevado.<small>Ex.: Portugal ≈ 42 800 $ PPC por habitante (RNB, 2025)</small></td><td class="s">Rendimento por habitante baixo ou médio; muita pobreza.<small>Ex.: Moçambique ≈ 1350 $ PPC por habitante (RNB, 2025)</small></td></tr>
+<tr><td>Atividades económicas</td><td class="d">Predomina o setor terciário (serviços); indústria moderna; agricultura mecanizada que emprega poucas pessoas.<small>Ex.: agricultura = 2,9 % do emprego em Portugal (2023)</small></td><td class="s">Grande peso do setor primário, muitas vezes agricultura de subsistência; indústria pouco desenvolvida; muito trabalho informal.<small>Ex.: agricultura = 70,6 % do emprego no Níger (2023)</small></td></tr>
+<tr><td>Comércio internacional</td><td class="d">Exportam produtos transformados, tecnologia e serviços.</td><td class="s">Exportam sobretudo matérias-primas e produtos agrícolas, de baixo valor; dependem dos preços mundiais.</td></tr>
+<tr><td>Saúde</td><td class="d">Esperança de vida elevada; mortalidade infantil muito baixa; bons serviços de saúde, água potável e saneamento.<small>Ex.: Japão — 85 anos; Portugal — 3 ‰</small></td><td class="s">Esperança de vida mais baixa; mortalidade infantil elevada; doenças infecciosas, subnutrição, falta de médicos e de água potável.<small>Ex.: Chade — 55,4 anos; Níger — 67 ‰</small></td></tr>
+<tr><td>Educação</td><td class="d">Escolaridade longa; analfabetismo quase inexistente.<small>Ex.: Alemanha — 14,4 anos médios de escolaridade</small></td><td class="s">Escolaridade curta; analfabetismo elevado, sobretudo entre as mulheres.<small>Ex.: Mali — 1,6 anos médios de escolaridade</small></td></tr>
+<tr><td>População</td><td class="d">Natalidade e fecundidade baixas; população envelhecida; crescimento natural fraco ou negativo.</td><td class="s">Natalidade e fecundidade elevadas; população jovem; crescimento rápido.</td></tr>
+<tr><td>Cidades e infraestruturas</td><td class="d">Maioria da população nas cidades; boas redes de transportes, energia e telecomunicações.</td><td class="s">Urbanização rápida e desordenada (bairros informais); infraestruturas insuficientes, sobretudo no meio rural.</td></tr>
+<tr><td>IDH</td><td class="d">Muito elevado (≥ 0,800).</td><td class="s">Elevado, médio ou baixo (&lt; 0,800) — com algumas exceções (ver comparador).</td></tr>
+</tbody></table></div>
+<p class="nota"><b>Atenção:</b> o desenvolvimento não tem uma fronteira exata — é uma escala contínua, e muitos países ficam a meio caminho (os chamados <i>países emergentes</i>, como a China ou o Brasil). Hoje, a ONU usa a expressão <i>países em desenvolvimento</i> em vez de <i>subdesenvolvidos</i>.</p>
+</div></section>
+
+<!-- ============ 2. INDICADORES SIMPLES E COMPOSTOS ============ -->
+
+<section class="band" id="indicadores"><div class="wrap">
+<h2><span class="n">2</span>Indicadores simples e compostos</h2>
+<p class="intro">Os <b>indicadores de desenvolvimento</b> são dados estatísticos que permitem medir, comparar e classificar o nível de desenvolvimento de países ou regiões. Dividem-se em dois grandes grupos: <b>simples</b> e <b>compostos</b>.</p>
+<div class="leg"><b>Legenda</b><span class="is"><i></i>Indicadores simples</span><span class="ic"><i></i>Indicadores compostos</span></div>
+<div class="prancha"><table class="q stack">
+<thead><tr><th>Característica</th><th class="is">Indicadores simples</th><th class="ic">Indicadores compostos</th></tr></thead>
+<tbody>
+<tr><td>O que são</td><td class="is">Medem <b>um só aspeto</b> da realidade (económico, social, demográfico…).</td><td class="ic"><b>Combinam vários indicadores simples</b> num único valor (índice).</td></tr>
+<tr><td>N.º de variáveis</td><td class="is">Uma.</td><td class="ic">Várias (de diferentes dimensões).</td></tr>
+<tr><td>Como se obtêm</td><td class="is">Diretamente das estatísticas: valores por habitante, taxas, percentagens.</td><td class="ic">Por cálculo: as variáveis são convertidas numa escala comum (geralmente de 0 a 1) e depois agregadas numa média.</td></tr>
+<tr><td>Vantagens</td><td class="is">Fáceis de obter, calcular e interpretar; existem para quase todos os países.</td><td class="ic">Dão uma visão <b>mais global e multidimensional</b> do desenvolvimento; permitem ordenar os países (<i>ranking</i>).</td></tr>
+<tr><td>Limitações</td><td class="is">Dão uma visão <b>parcial</b>: um país pode ter um PIB <i>per capita</i> elevado e, ainda assim, fracos níveis de saúde ou de educação.</td><td class="ic">Cálculo mais complexo; o resultado depende das variáveis escolhidas e do peso dado a cada uma.</td></tr>
+<tr><td>Limitação comum</td><td class="comum" colspan="2">Ambos são <b>médias nacionais</b>: escondem as desigualdades entre regiões, entre homens e mulheres, entre ricos e pobres.</td></tr>
+<tr><td>Exemplos</td><td class="is"><p><b>Económicos:</b> PIB <i>per capita</i>, RNB <i>per capita</i>, % da população ativa no setor primário.</p><p><b>Sociais:</b> esperança média de vida, taxa de mortalidade infantil, taxa de analfabetismo, n.º de médicos por 1000 habitantes, % da população com acesso a água potável.</p></td><td class="ic">Índice de Desenvolvimento Humano (<b>IDH</b>); IDH ajustado à desigualdade (<b>IDHAD</b>); Índice de Desigualdade de Género (<b>IDG</b>); Índice de Pobreza Multidimensional (<b>IPM</b>).</td></tr>
+</tbody></table></div>
+
+<h3 class="sub">Exemplo de indicador composto: o IDH</h3>
+<p class="intro">Criado pelo PNUD (Programa das Nações Unidas para o Desenvolvimento) em 1990, o IDH junta <b>três dimensões</b>, cada uma medida por indicadores simples:</p>
+<div class="prancha"><div class="scroll"><table class="idh">
+<thead><tr><th>Dimensão</th><th>Indicador(es) simples</th></tr></thead>
+<tbody>
+<tr><td>Vida longa e saudável</td><td>Esperança de vida à nascença.</td></tr>
+<tr><td>Conhecimento</td><td>Anos médios de escolaridade (adultos com 25 ou mais anos) e anos esperados de escolaridade (crianças em idade de entrar na escola).</td></tr>
+<tr><td>Nível de vida digno</td><td>RNB <i>per capita</i> (em paridade do poder de compra).</td></tr>
+</tbody></table></div></div>
+<p class="intro" style="margin-top:22px">O IDH varia entre <b>0 e 1</b>: quanto mais próximo de 1, maior o desenvolvimento humano.</p>
+<div class="classes">
+<div class="classe me">Muito elevado<span>0,800 ou mais</span></div>
+<div class="classe el">Elevado<span>0,700 – 0,799</span></div>
+<div class="classe md">Médio<span>0,550 – 0,699</span></div>
+<div class="classe bx">Baixo<span>menos de 0,550</span></div>
+</div>
+
+<h3 class="sub">Para memorizar</h3>
+<div class="memo">
+<div class="cartao is"><b class="t">Indicador simples</b>1 variável → visão <b>parcial</b> do desenvolvimento.</div>
+<div class="cartao ic"><b class="t">Indicador composto</b>Várias variáveis → visão <b>global</b> do desenvolvimento.</div>
+</div>
+</div></section>
+
+<!-- ============ 3. MAPA MENTAL ============ -->
+<style>
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}
+.mbar button{min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--panel);padding:8px 14px;font-size:15px;font-weight:700;box-shadow:3px 3px 0 var(--line)}
+.mbar button:hover{background:#ead98f;color:#0d3b5e;border-color:#0d3b5e}
+#prog{font:600 14px "IBM Plex Mono",monospace;color:light-dark(#0d3b5e,#ead98f);margin-right:6px}
+.mapa{position:relative;aspect-ratio:1200/760;width:min(100%,calc((100vh - 40px)*1200/760));margin:0 auto;container-type:inline-size;background:var(--panel);border:1px solid var(--ink);outline:5px double var(--line);outline-offset:6px;box-shadow:0 18px 40px -24px #0d3b5e66;line-height:1.55}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.no{position:absolute;transform:translate(-50%,-50%);width:16.5cqw;min-height:5.2cqw;padding:.5cqw .8cqw;border-radius:.7cqw;border:.2cqw dashed var(--c);background:var(--panel);font-size:1.42cqw;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .25s,transform .25s;hyphens:manual}
+.no:hover{transform:translate(-50%,-50%) scale(1.04)}
+.no .n{position:absolute;top:-1.3cqw;left:-1.3cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 1.25cqw "IBM Plex Mono",monospace}
+.no .t{opacity:0;font-weight:700}
+.no.on{border-style:solid;background:color-mix(in srgb,var(--c) 14%,var(--panel))}.no.on .t{opacity:1}
+.no.on::after{content:"definição ›";position:absolute;bottom:-1.25cqw;right:.6cqw;font:600 .95cqw "IBM Plex Mono",monospace;color:var(--c);background:var(--panel);padding:0 .3cqw}
+.no.ramo{width:19cqw;min-height:6.2cqw;border-width:.3cqw;font:800 1.9cqw Fraunces,Georgia,serif}
+.no.ramo.on{background:var(--c);color:#fff}.no.ramo.on::after{content:none}
+.no.ramo .n{background:var(--panel);color:var(--c);border:.2cqw solid var(--c)}
+.centro{position:absolute;left:50%;top:49.3%;transform:translate(-50%,-50%);width:22cqw;aspect-ratio:1.9;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#1d5f8a,#0d3b5e 70%);color:#fff;display:grid;place-items:center;text-align:center;font:800 2.2cqw/1.08 Fraunces,Georgia,serif;box-shadow:0 0 0 .5cqw var(--panel),0 0 0 .7cqw var(--sea);hyphens:manual}
+.centro span{display:block;font:500 1.15cqw "IBM Plex Mono",monospace;color:#ead98f;margin-top:.5cqw}
+.lista{display:none}
+@media(max-width:760px){.mapa{display:none}.lista{display:block}}
+.lista section{margin:0 0 22px}
+.lista .no{position:relative;transform:none;width:100%;min-height:52px;font-size:17px;padding:10px 12px 10px 52px;border-width:2px;border-radius:8px;margin:0 0 10px;justify-content:flex-start;text-align:left}
+.lista .no:hover{transform:none}
+.lista .no .n{top:50%;left:10px;transform:translateY(-50%);width:32px;height:32px;font-size:14px}
+.lista .no.on::after{bottom:auto;top:50%;transform:translateY(-50%);right:10px;font-size:12px}
+.lista .no.ramo{font-size:19px;min-height:56px;border-width:3px}
+.lista .no.ramo.on{background:var(--c);color:#fff}
+.lista .no[data-k]{padding-right:92px}
+.rod{margin-top:30px;font-size:14px;color:var(--soft);max-width:90ch}.rod p{margin:4px 0}
+.vel{position:fixed;inset:0;background:#06192a99;display:grid;place-items:center;padding:16px;z-index:9}
+.vel[hidden]{display:none}
+.def{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--ink);outline:4px double var(--line);outline-offset:5px;border-top:10px solid var(--c);padding:24px clamp(18px,4vw,36px) 22px}
+.def .r{font:600 13px "IBM Plex Mono",monospace;color:var(--c)}
+.def h3{font-size:clamp(26px,4vw,38px);margin:6px 0 14px}
+.def blockquote{margin:0 0 14px;font-size:clamp(18px,2.2vw,23px);line-height:1.45;border-left:5px solid var(--c);padding:4px 0 4px 16px}
+.def .ex{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:6px;padding:10px 14px;margin:0 0 10px;font-size:16px;text-align:left}
+.def .ex b{color:var(--c)}
+.def .o{font:13px "IBM Plex Mono",monospace;color:var(--soft);margin:0 0 16px;text-align:left}
+.def .ac{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.def .ac button{min-height:46px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);padding:8px 16px;font-weight:700}
+.def .ac .p{background:var(--sea);color:#fff;border-color:var(--sea)}
+.def .ac button:disabled{opacity:.4;cursor:default}
+.def .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+</style>
+<section class="band" id="mapa-sec"><div class="wrap">
+<h2><span class="n">3</span>Mapa mental: conceitos do desenvolvimento</h2>
+<p class="intro">Desenha no caderno o mapa com os espaços numerados. Toca num espaço para descobrir o conceito; toca outra vez para ver a definição e copiá-la.</p>
+<div class="mbar"><span id="prog" aria-live="polite"></span><button id="seg" type="button">Revelar o seguinte</button><button id="tudo" type="button">Revelar tudo</button><button id="limpa" type="button">Pôr em branco</button><button id="imp" type="button">Imprimir o mapa em branco</button></div>
+<div class="mapa" id="mapa"><svg id="fios" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="centro">Contrastes de desenvolvimento<span>9.º ano · U1</span></div></div>
+<div class="lista" id="lista"></div>
+<div class="rod"><p><b>De onde vêm as definições:</b> aulas «Crescer não é o mesmo que desenvolver» (Aula 1) e «Medir a riqueza: PIB, PNB e RNB» (Aula 2) do subtema Contrastes de Desenvolvimento, adaptadas dos manuais GEO+ 9, GeoVisão 9 e Check-in 9; glossário do trabalho «Conceitos de Economia e Desenvolvimento». A definição de subnutrição segue a FAO.</p></div>
+</div></section>
+
+<div class="vel" id="vel" hidden><div class="def" id="def" role="dialog" aria-modal="true" aria-labelledby="dt">
+<button class="x" id="fx" type="button" aria-label="Fechar">×</button>
+<div class="r" id="dr"></div><h3 id="dt"></h3><blockquote id="dd"></blockquote><p class="ex" id="dx"></p><p class="o" id="do"></p>
+<div class="ac"><button id="dant" type="button">‹ Anterior</button><button class="p" id="dseg" type="button">Seguinte ›</button></div>
+</div></div>
+
+<!-- ============ 4. COMPARADOR ============ -->
+<style>
+#comparador{position:relative;background:var(--panel)}
+#comparador::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--hyp)}
+#comparador .ctl{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin:10px 0 14px}
+#comparador label.f{font:600 13px "IBM Plex Mono",monospace;color:var(--soft);display:block;margin-bottom:4px}
+#comparador select,#comparador button{font:inherit;font-size:16px;min-height:46px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 12px;width:100%}
+#comparador select{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px}
+#comparador button{cursor:pointer;width:auto;font-weight:700;transition:transform .15s,box-shadow .15s;box-shadow:3px 3px 0 var(--line)}#comparador button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+#comparador .prim{background:var(--sea);color:#fff;border-color:var(--sea)}
+#comparador .ph{display:none;align-items:center;min-height:46px;padding:6px 12px;border:1.5px dashed var(--ink);border-radius:6px;font:italic 500 18px Fraunces,Georgia,serif;color:var(--soft);background:repeating-linear-gradient(45deg,transparent 0 8px,var(--grid) 8px 16px)}
+body.mist #comparador .ctl select{display:none}body.mist #comparador .ctl .ph{display:flex}
+.chk{display:inline-flex;gap:10px;align-items:center;margin:0 0 18px;font-size:16px;background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:8px 14px}.chk input{width:22px;height:22px;accent-color:var(--sea)}
+.cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.cmp thead th{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:800;color:light-dark(#0d3b5e,#bfe0f2);border-bottom:2px solid var(--ink)}
+.cmp thead th:first-child{font:600 13px "IBM Plex Mono",monospace;color:var(--soft);vertical-align:bottom}
+.cmp td.i{width:34%;font-weight:700}.cmp td.i small{display:block;color:var(--soft);font:400 12.5px/1.4 "IBM Plex Mono",monospace;margin-top:2px}
+.v{display:flex;justify-content:space-between;gap:8px;font:600 17px "IBM Plex Mono",monospace;white-space:nowrap}
+.cbar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.cbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--soft) 0 7px,transparent 7px 8px);opacity:.55;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.best .cbar i{background:var(--hyp);background-size:var(--bw,100%) 100%;opacity:1}
+.best .v span{color:var(--dev)}.best .v::after{content:"▲ mais favorável";font:400 12px "Atkinson Hyperlegible",sans-serif;color:var(--dev);align-self:center}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.card{border:1px solid var(--ink);outline:3px double var(--line);outline-offset:4px;border-radius:2px;padding:16px 18px;background:var(--bg)}
+.card h3{margin:0 0 12px;font:800 20px Fraunces,Georgia,serif}.opts{display:flex;flex-wrap:wrap;gap:10px}
+#comparador .opts button{flex:1 1 170px;font-weight:600;box-shadow:none}#comparador .opts button.d{border-color:var(--dev);color:var(--dev)}#comparador .opts button.s{border-color:var(--sub);color:var(--sub)}
+#comparador .opts button.on.d{background:var(--dev);color:#fff}#comparador .opts button.on.s{background:var(--sub);color:#fff}
+.fb{margin-top:12px;font-size:15.5px;padding-top:10px;border-top:1px dashed var(--line)}.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}#pts{font:600 15px "IBM Plex Mono",monospace;color:light-dark(#0d3b5e,#bfe0f2)}
+.pense{margin-top:26px;max-width:82ch;background:var(--bg);border-left:6px solid;border-image:var(--hyp) 1;padding:14px 20px}.pense b{font-family:Fraunces,Georgia,serif;font-size:19px}.pense li{margin-bottom:6px}
+@media(max-width:600px){.cmp thead th:first-child{display:none}.cmp thead tr,.cmp tbody tr{display:grid;grid-template-columns:1fr 1fr}.cmp thead th{font-size:19px;padding:10px 8px}.cmp td{padding:8px}.cmp td.i{grid-column:1/-1;border:0;padding:12px 8px 0}.v{font-size:15px}}
+@media(max-width:700px){#comparador .ctl{grid-template-columns:1fr 1fr}#comparador .ctl button{grid-column:1/-1}.cls{grid-template-columns:1fr}.cmp td.i{width:auto}.best .v::after{content:"▲"}}
+</style>
+<section class="band" id="comparador"><div class="wrap">
+<h2><span class="n">4</span>Comparador de países</h2>
+<p class="intro">Escolhe dois países (ou carrega em <b>Par aleatório</b>). Observa os indicadores e decide, para cada país, se se encaixa nos países desenvolvidos ou nos países em desenvolvimento. No fim, carrega em <b>Verificar</b>.</p>
+<div class="ctl">
+<div><label class="f" for="pa">País A</label><select id="pa"></select><div class="ph">? País mistério A</div></div>
+<div><label class="f" for="pb">País B</label><select id="pb"></select><div class="ph">? País mistério B</div></div>
+<button id="rnd" type="button">Par aleatório</button>
+</div>
+<label class="chk"><input type="checkbox" id="mist"> Modo mistério: esconder os nomes dos países até verificar</label>
+<div class="scroll"><table class="cmp">
+<thead><tr><th>Indicador</th><th id="ha">País A</th><th id="hb">País B</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<div class="cls" id="cls"></div>
+<div class="act"><button class="prim" id="ver" type="button">Verificar</button><button id="nov" type="button">Novo par</button><span id="pts" aria-live="polite"></span></div>
+<div class="pense"><b>Para pensar e registar no caderno:</b>
+<ol><li>Quais foram os dois indicadores que mais te ajudaram a decidir? Porquê?</li>
+<li>Encontraste algum indicador em que o país «menos desenvolvido» tem melhor valor? Como explicas?</li>
+<li>Compara o Catar com Portugal: porque é que um rendimento muito alto não chega para um país ser considerado desenvolvido?</li>
+<li>Dos indicadores do comparador, quais são simples? E qual é composto?</li></ol></div>
+</div></section>
+
+<!-- ============ FONTES ============ -->
+<style>
+#fontes{font-size:15px}#fontes ul{list-style:none;padding:0;counter-reset:f;max-width:90ch}#fontes li{counter-increment:f;position:relative;padding-left:40px;margin-bottom:10px}
+#fontes li::before{content:counter(f);position:absolute;left:0;top:1px;width:26px;height:26px;border:1.5px solid var(--sea);border-radius:50%;display:grid;place-items:center;font:600 13px "IBM Plex Mono",monospace;color:light-dark(#0d3b5e,#bfe0f2)}
+.escala{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}.escala .r{display:flex;height:10px;width:180px;border:1px solid var(--ink)}.escala .r i{flex:1}.escala .r i:nth-child(odd){background:var(--ink)}
+.cred{color:var(--soft);font:14px "IBM Plex Mono",monospace;margin:0;text-align:left}
+</style>
+<section class="band" id="fontes"><div class="wrap">
+<h2><span class="n">§</span>Fontes</h2>
+<ul>
+<li><b>Indicadores compostos (cálculo do IDH, IDHAD, IDG e IPM):</b> PNUD, <i>Human Development Report</i>, Notas Técnicas — <a href="https://hdr.undp.org">hdr.undp.org</a>.</li>
+<li><b>Conceitos do mapa mental:</b> manuais GEO+ 9, GeoVisão 9 e Check-in 9; definição de subnutrição da FAO.</li>
+<li><b>IDH, esperança de vida, anos de escolaridade e RNB por habitante</b> (dados de 2025; RNB em dólares em paridade de poder de compra, a preços de 2021): PNUD, <a href="https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf">Relatório do Desenvolvimento Humano 2026, Quadro 1</a>.</li>
+<li><b>Mortalidade infantil</b> (óbitos de crianças com menos de 1 ano por 1000 nados-vivos, 2023): UN-IGME (ONU/UNICEF/OMS/Banco Mundial), via <a href="https://www.destatis.de/EN/Themes/Countries-Regions/International-Statistics/Data-Topic/Tables/BasicData_InfantMortalityRate.html">Destatis</a> e <a href="https://data.worldbank.org/indicator/SP.DYN.IMRT.IN">Banco Mundial</a>.</li>
+<li><b>Emprego na agricultura</b> (% do emprego total, 2023, estimativas modelizadas da OIT): <a href="https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS">Banco Mundial — World Development Indicators</a>.</li>
+<li><b>Classificação «desenvolvido / em desenvolvimento»</b> usada na verificação: ONU-DESA, <a href="https://www.un.org/development/desa/dpad/publication/world-economic-situation-and-prospects-2025/">World Economic Situation and Prospects 2025</a>, anexo estatístico. Grupos do IDH: muito elevado ≥ 0,800; elevado 0,700–0,799; médio 0,550–0,699; baixo &lt; 0,550.</li>
+</ul>
+<div class="escala"><span class="r"><i></i><i></i><i></i><i></i><i></i></span><p class="cred">Powered by Claude IA &amp; Ideias&amp;Soltas — concepção de produtos multimédia</p></div>
+</div></section>
+
+<style>
+@media print{
+ body{background:#fff}.vel{display:none!important}
+ .prancha,.mapa{box-shadow:none}
+ body:not(.so-mapa) .mbar,body:not(.so-mapa) #comparador .ctl,body:not(.so-mapa) .chk,body:not(.so-mapa) .act,body:not(.so-mapa) nav{display:none}
+ body.so-mapa>*:not(#mapa-sec){display:none!important}
+ body.so-mapa #mapa-sec .mbar,body.so-mapa #mapa-sec .rod,body.so-mapa #mapa-sec .intro{display:none}
+ body.so-mapa .mapa{display:block!important;outline:none}body.so-mapa .lista{display:none!important}
+ body.so-mapa .no .t{opacity:0!important}body.so-mapa .no{background:#fff!important;border-style:dashed!important;color:#000}body.so-mapa .no::after{content:none!important}
+ .band{padding:16px 0;break-inside:auto}
+}
+</style>
+
+<!-- ============ SCRIPT DO MAPA MENTAL ============ -->
+<script>
+{
+const R=[
+["A","Riqueza e indicadores económicos","--c1",360,215],
+["B","Desenvolvimento","--c2",840,215],
+["C","Condições de vida","--c3",360,555],
+["D","Alimentação","--c4",840,555]];
+const C=[
+[1,0,"Crescimento económico",135,70,"Aumento da produção de bens e serviços e consequente aumento do consumo.","<b>Natureza:</b> quantitativa e unidimensional — mede quantidades e é fácil de medir (PIB, PNB). O crescimento é o <b>meio</b>; o desenvolvimento humano é o <b>fim</b>.","Aula 1 · ponto 3.1"],
+[2,0,"PIB — Produto Interno Bruto",375,62,"Valor do total de bens e serviços produzidos num país ou região por todos os agentes económicos (nacionais e estrangeiros) a operar nesse país ou região, durante um certo período, normalmente um ano.","<b>Critério da localização:</b> o PIB pergunta «<i>onde</i> se produziu?».","Aula 2 · ponto 3.1"],
+[3,0,"PNB — Produto Nacional Bruto",605,92,"Valor do total de bens e serviços produzidos pelos agentes económicos nacionais de um país, independentemente de estarem a operar dentro ou fora do país, durante um dado período, normalmente um ano.","<b>Critério da nacionalidade:</b> o PNB pergunta «<i>quem</i> produziu?». Ex.: o que ganha um emigrante português em França conta no PNB de Portugal.","Aula 2 · ponto 3.1"],
+[4,0,"RNB — Rendimento Nacional Bruto",120,205,"Rendimento total obtido pelos residentes de um país na realização das suas atividades económicas dentro e fora do seu país. Não inclui movimentos de capitais (empréstimos ou saídas de capitais).","<b>Atenção:</b> hoje as estatísticas internacionais (Banco Mundial, PNUD) usam o RNB em vez do PNB.","Aula 2 · ponto 3.1"],
+[5,0,"Rendimento nacional",130,335,"Soma dos rendimentos (salários, rendas, juros e lucros) recebidos, num ano, pelos residentes de um país em resultado da atividade produtiva.","<b>Pensa:</b> que rendimentos recebe a tua família? Salários, rendas, juros…","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[6,0,"Per capita",380,355,"O PIB per capita refere-se ao valor do PIB dividido pela população absoluta; o mesmo se aplica ao PNB e ao RNB.","<b>Porquê dividir?</b> Para comparar países com populações muito diferentes: um país pode ter um PIB enorme, mas, dividido por muitos habitantes, cada um fica com pouco.","Aula 2 · ponto 3.1"],
+[7,1,"Desenvolvimento humano",850,62,"Melhoria do bem-estar e da qualidade de vida das populações, que ocorre quando os benefícios do crescimento económico são equitativamente distribuídos por toda a população.","<b>Natureza:</b> qualitativa e multidimensional (dimensões económica, social, cultural, ambiental e política) — por isso é mais difícil de medir.","Aula 1 · ponto 3.2"],
+[8,1,"Desenvolvimento económico",1078,95,"Processo que, além do crescimento da produção, melhora de forma duradoura as condições de vida de toda a população (saúde, educação, rendimento, igualdade).","<b>Mudança qualitativa:</b> não basta produzir mais. O IDH é um dos indicadores usados para o medir.","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[9,1,"Desenvolvimento sustentável",1080,240,"Forma de desenvolvimento que satisfaz as necessidades presentes sem comprometer a capacidade de as gerações futuras satisfazerem as suas próprias necessidades.","<b>Três esferas:</b> sociedade, ambiente e economia. Daqui nascem os Objetivos de Desenvolvimento Sustentável (ODS).","Aula 1 · ponto 3.5"],
+[10,2,"Necessidades básicas",125,455,"Necessidades do ser humano para a sua sobrevivência, tais como as necessidades fisiológicas e de segurança.","<b>Pirâmide de Maslow:</b> são os dois patamares da base (fisiológicas e segurança). São objetivas: estão satisfeitas ou não.","Aula 1 · pontos 3.3 e 3.4"],
+[11,2,"Nível de vida",120,605,"Capacidade que um indivíduo tem em adquirir um conjunto de bens e serviços através do seu rendimento ou salário médio.","<b>Natureza:</b> sobretudo económica — avalia-se com indicadores económicos (rendimento, salário médio).","Aula 1 · ponto 3.3, Quadro 5"],
+[12,2,"Bem-estar",320,705,"Traduz o grau de satisfação das necessidades básicas, físicas, intelectuais e espirituais de uma população.","<b>Natureza:</b> subjetiva, individual e coletiva — depende de como as pessoas se sentem.","Aula 1 · ponto 3.3, Quadro 5"],
+[13,2,"Qualidade de vida",565,700,"Condições de vida e de bem-estar de uma população. Resulta da interação de quatro dimensões: económica, sociocultural, ambiental e política.","<b>Erro a evitar:</b> um país pode ter nível de vida elevado e qualidade de vida comprometida (poluição, insegurança, falta de liberdade).","Aula 1 · ponto 3.3, Quadro 5"],
+[14,3,"Fome",1078,455,"Sensação de desconforto causada pela falta de alimentos. Quando é permanente, a FAO considera-a fome crónica, que corresponde à subnutrição.","<b>Distingue:</b> ter fome num dia ≠ fome como problema de um país.","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[15,3,"Subnutrição",1078,605,"Situação em que o consumo habitual de alimentos não fornece a energia necessária para uma vida ativa e saudável.","<b>Onde é mais grave:</b> nos países em desenvolvimento (ex.: grande parte da África Subsariana). Definição da FAO.","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"],
+[16,3,"Sobrenutrição",845,705,"Consumo de alimentos (sobretudo calorias, gorduras e açúcares) acima das necessidades do organismo, que provoca excesso de peso e obesidade e aumenta o risco de doenças.","<b>Onde é mais frequente:</b> nos países desenvolvidos e nos países ricos em petróleo (ex.: Catar).","Trabalho «Conceitos de Economia e Desenvolvimento» · glossário"]];
+const $=id=>document.getElementById(id);
+const ramoOn=[0,0,0,0],on=new Set();let aberto=-1;
+const cx=600,cy=375;
+$("fios").innerHTML=R.map(([,,c,x,y])=>`<path d="M${cx} ${cy} Q${(cx+x)/2} ${y} ${x} ${y}" stroke="var(${c})" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>`).join("")+
+ C.map(([,r,,x,y])=>{const[,,c,bx,by]=R[r];return `<path d="M${bx} ${by} Q${(bx+x)/2} ${by} ${x} ${y}" stroke="var(${c})" stroke-width="2.5" fill="none" stroke-dasharray="7 6" opacity=".7"/>`}).join("");
+const pct=(x,y)=>`left:${x/12}%;top:${y/7.6}%`;
+const bRamo=(i,pos)=>{const[l,n,c,x,y]=R[i];return `<button type="button" class="no ramo" data-r="${i}" style="--c:var(${c});${pos?pct(x,y):""}" aria-label="Ramo ${l}"><span class="n">${l}</span><span class="t">${n}</span></button>`};
+const bConc=(k,pos)=>{const[n,r,t,x,y]=C[k];return `<button type="button" class="no" data-k="${k}" style="--c:var(${R[r][2]});${pos?pct(x,y):""}" aria-label="Espaço ${n}"><span class="n">${n}</span><span class="t">${t}</span></button>`};
+$("mapa").insertAdjacentHTML("beforeend",R.map((_,i)=>bRamo(i,1)).join("")+C.map((_,k)=>bConc(k,1)).join(""));
+$("lista").innerHTML=R.map((_,i)=>`<section>${bRamo(i,0)}${C.map((c,k)=>c[1]===i?bConc(k,0):"").join("")}</section>`).join("");
+function pinta(){
+ document.querySelectorAll(".no.ramo").forEach(b=>{const i=+b.dataset.r;b.classList.toggle("on",!!ramoOn[i]);b.setAttribute("aria-label",ramoOn[i]?R[i][1]:"Ramo "+R[i][0])});
+ document.querySelectorAll(".no[data-k]").forEach(b=>{const k=+b.dataset.k,v=on.has(k);b.classList.toggle("on",v);b.setAttribute("aria-label",v?C[k][2]+" — ver definição":"Espaço "+C[k][0])});
+ $("prog").textContent=`${on.size} de ${C.length} conceitos`;
+}
+function abre(k){aberto=k;const[n,r,t,,,d,x,o]=C[k];on.add(k);ramoOn[r]=1;pinta();
+ $("def").style.setProperty("--c",`var(${R[r][2]})`);$("dr").textContent=`${n} · Ramo ${R[r][0]} — ${R[r][1]}`;$("dt").textContent=t;
+ $("dd").textContent=`«${d}»`;$("dx").innerHTML=x;$("do").textContent="Onde estudaste: "+o;
+ $("dant").disabled=k===0;$("dseg").disabled=k===C.length-1;$("vel").hidden=false;$("dseg").focus()}
+function fecha(){$("vel").hidden=true;aberto=-1}
+document.addEventListener("click",e=>{const b=e.target.closest("button.no");if(!b)return;
+ if(b.dataset.r!==undefined){const i=+b.dataset.r;ramoOn[i]=ramoOn[i]?0:1;pinta();return}
+ const k=+b.dataset.k;if(on.has(k))abre(k);else{on.add(k);ramoOn[C[k][1]]=1;pinta()}});
+$("fx").onclick=fecha;$("vel").onclick=e=>{if(e.target===$("vel"))fecha()};
+$("dseg").onclick=()=>{if(aberto<C.length-1)abre(aberto+1)};$("dant").onclick=()=>{if(aberto>0)abre(aberto-1)};
+document.addEventListener("keydown",e=>{if($("vel").hidden)return;if(e.key==="Escape")fecha();if(e.key==="ArrowRight")$("dseg").click();if(e.key==="ArrowLeft")$("dant").click()});
+$("seg").onclick=()=>{for(let k=0;k<C.length;k++)if(!on.has(k)){on.add(k);ramoOn[C[k][1]]=1;pinta();return}};
+$("tudo").onclick=()=>{C.forEach((_,k)=>on.add(k));ramoOn.fill(1);pinta()};
+$("limpa").onclick=()=>{on.clear();ramoOn.fill(0);pinta()};
+$("imp").onclick=()=>{document.body.classList.add("so-mapa");try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove("so-mapa"),500)};
+pinta();
+}
+</script>
+
+<!-- ============ SCRIPT DO COMPARADOR ============ -->
+<script>
+{
+// [nome, IDH, esperança de vida, anos esperados, anos médios, RNB pc, mortalidade infantil, % agricultura, desenvolvido?, nota]
+const P=[
+["Noruega",.973,83.6,18.5,13.2,111360,2,2.5,1,""],
+["Suíça",.971,84.2,16.5,14.0,80645,3,1.9,1,""],
+["Alemanha",.963,81.7,17.3,14.4,65266,3,1.2,1,""],
+["Estados Unidos",.940,79.6,15.8,14.0,76815,5,1.6,1,""],
+["Japão",.930,85.0,15.4,13.0,48994,2,3.0,1,"Tem a esperança de vida mais alta desta lista."],
+["Espanha",.926,84.0,17.7,11.0,49150,3,3.6,1,""],
+["Portugal",.892,82.7,17.5,9.5,42848,3,2.9,1,"Os anos médios de escolaridade são mais baixos do que noutros países desenvolvidos: muitos adultos idosos estudaram poucos anos. Os jovens de hoje estudam muito mais (anos esperados: 17,5)."],
+["Catar",.898,82.7,13.3,11.5,114816,5,1.7,0,"Tem um dos rendimentos mais altos do mundo (petróleo e gás natural) e IDH muito elevado, mas a ONU classifica-o como economia em desenvolvimento: a riqueza depende quase só de recursos naturais."],
+["China",.813,78.4,15.9,8.3,24978,4,22.3,0,"País emergente: IDH já muito elevado, mas ainda com muita gente a trabalhar na agricultura e grandes diferenças entre cidades e campo. A ONU classifica-a como em desenvolvimento."],
+["México",.802,75.4,14.9,9.8,22439,11,12.0,0,"País emergente com IDH no limite do grupo muito elevado; a ONU classifica-o como em desenvolvimento."],
+["Brasil",.798,76.2,16.1,8.7,19226,12,8.2,0,"País emergente, com grandes desigualdades internas."],
+["Marrocos",.722,75.7,15.2,6.5,9531,15,29.6,0,""],
+["Cabo Verde",.703,76.4,13.2,6.2,10213,11,9.9,0,""],
+["Índia",.700,72.5,13.0,7.3,10332,24,43.5,0,"País emergente: forte crescimento económico, mas quase metade do emprego ainda é agrícola."],
+["Bangladesh",.681,75.2,11.1,7.1,9071,24,35.3,0,""],
+["Timor-Leste",.664,68.1,13.2,10.9,3580,36,36.8,0,"Curioso: os anos médios de escolaridade são mais altos do que em Portugal, mas o rendimento e a saúde mostram um país em desenvolvimento. Um só indicador não chega!"],
+["Angola",.624,65.0,11.2,6.6,8026,38,56.2,0,"O petróleo eleva o rendimento médio, mas a saúde e o emprego agrícola mostram um país em desenvolvimento."],
+["Haiti",.554,65.3,10.9,5.4,2875,40,44.7,0,""],
+["Etiópia",.533,67.9,9.2,4.1,3214,36,62.4,0,""],
+["Guiné-Bissau",.526,64.4,10.7,3.7,2883,43,50.0,0,""],
+["Moçambique",.503,64.0,11.2,5.0,1351,45,69.5,0,""],
+["Níger",.466,61.7,9.3,2.5,2129,67,70.6,0,""],
+["Chade",.435,55.4,8.3,2.4,2490,59,69.1,0,""],
+["Mali",.427,60.9,6.8,1.6,2889,58,67.8,0,""]
+];
+// [rótulo, explicação, índice, máximo da barra, maior é melhor?, unidade, casas decimais]
+const I=[
+["IDH","Índice de Desenvolvimento Humano (0 a 1), 2025 · indicador composto",1,1,1,"",3],
+["RNB por habitante","Rendimento nacional bruto, $ PPC de 2021, 2025",5,120000,1," $",0],
+["Esperança de vida","À nascença, em anos, 2025",2,90,1," anos",1],
+["Mortalidade infantil","Óbitos < 1 ano por 1000 nados-vivos, 2023",6,70,0," ‰",0],
+["Anos médios de escolaridade","Adultos com 25 ou mais anos, 2025",4,15,1," anos",1],
+["Anos esperados de escolaridade","Para uma criança que entra agora na escola, 2025",3,20,1," anos",1],
+["Emprego na agricultura","% do emprego total, 2023",7,100,0," %",1]
+];
+const $=id=>document.getElementById(id);
+const fmt=(x,d)=>x.toLocaleString("pt-PT",{minimumFractionDigits:d,maximumFractionDigits:d});
+const grupo=v=>v>=.8?"muito elevado":v>=.7?"elevado":v>=.55?"médio":"baixo";
+let esc=[null,null],feito=false,cert=0,tot=0;
+const opts=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+$("pa").innerHTML=opts;$("pb").innerHTML=opts;$("pa").value=6;$("pb").value=20;
+const nome=k=>($("mist").checked&&!feito)?(k?"País B":"País A"):P[$(k?"pb":"pa").value][0];
+function draw(){
+ const a=P[$("pa").value],b=P[$("pb").value];
+ document.body.classList.toggle("mist",$("mist").checked&&!feito);
+ $("ha").textContent=nome(0);$("hb").textContent=nome(1);
+ $("tb").innerHTML=I.map(([l,e,k,m,up,u,d])=>{
+  const va=a[k],vb=b[k],ba=va===vb?0:(up?va>vb:va<vb),bb=va===vb?0:!ba;
+  const cell=(v,best)=>{const w=Math.max(1,Math.min(100,v/m*100));return `<td class="${best?"best":""}"><div class="v"><span>${fmt(v,d)}${u}</span></div><div class="cbar"><i style="width:${w}%;--bw:${(10000/w).toFixed(1)}%"></i></div></td>`};
+  return `<tr><td class="i">${l}<small>${e}</small></td>${cell(va,ba)}${cell(vb,bb)}</tr>`}).join("");
+ $("cls").innerHTML=[0,1].map(k=>{
+  const p=P[$(k?"pb":"pa").value],s=esc[k];
+  let fb="";
+  if(feito){const ok=s===p[8];
+   fb=`<div class="fb"><b class="${ok?"ok":"no"}">${ok?"Certo!":"Não é bem assim."}</b> ${p[0]} é um país ${p[8]?"desenvolvido":"em desenvolvimento"} (classificação da ONU); IDH ${grupo(p[1])} (${fmt(p[1],3)}).${p[9]?" "+p[9]:""}</div>`}
+  return `<div class="card"><h3>${nome(k)} é um país…</h3><div class="opts"><button type="button" data-k="${k}" data-v="1" class="d ${s===1?"on":""}">desenvolvido</button><button type="button" data-k="${k}" data-v="0" class="s ${s===0?"on":""}">em desenvolvimento</button></div>${fb}</div>`}).join("");
+ $("pts").textContent=tot?`Acertaste ${cert} de ${tot} classificações.`:"";
+}
+function reset(){esc=[null,null];feito=false;draw()}
+const D=P.map((p,i)=>p[8]?i:-1).filter(i=>i>=0),E=P.map((p,i)=>p[8]?-1:i).filter(i=>i>=0);
+const tira=(l,x)=>{let v;do v=l[Math.floor(Math.random()*l.length)];while(v===x);return v};
+let ult="";
+function par(){let a,b,k,n=0;
+ do{const r=Math.random();
+  if(r<.7){a=tira(D);b=tira(E);if(Math.random()<.5)[a,b]=[b,a]}
+  else if(r<.85){a=tira(E);b=tira(E,a)}else{a=tira(D);b=tira(D,a)}
+  k=a+"-"+b}while(k===ult&&++n<10);
+ ult=k;$("pa").value=a;$("pb").value=b;reset()}
+$("pa").onchange=reset;$("pb").onchange=reset;$("mist").onchange=()=>{if($("mist").checked)par();else draw()};$("rnd").onclick=par;$("nov").onclick=par;
+$("cls").onclick=e=>{const t=e.target.closest("button");if(!t||feito)return;esc[+t.dataset.k]=+t.dataset.v;draw()};
+$("ver").onclick=()=>{if(feito)return;if(esc.includes(null)){$("pts").textContent="Classifica os dois países antes de verificar.";return}
+ feito=true;[0,1].forEach(k=>{tot++;if(esc[k]===P[$(k?"pb":"pa").value][8])cert++});draw()};
+par();
+}
+</script>
+</body>
+</html>
